@@ -9,7 +9,7 @@
 - **Backend:** Next.js API Routes
 - **БД:** PostgreSQL + Prisma ORM
 - **Auth:** NextAuth.js v5 (Credentials)
-- **Тема:** Светлая / тёмная (next-themes)
+- **Тема:** Светлая / тёмная (@wrksz/themes)
 
 ## Структура проекта
 

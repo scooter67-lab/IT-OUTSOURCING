@@ -10,11 +10,15 @@ interface HeroSectionProps {
   subtitle?: string;
 }
 
-export function HeroSection({
-  title = "Надёжный IT-аутсорсинг для вашего бизнеса",
-  subtitle = "Обслуживание компьютеров, серверов и сетей. Более 10 лет опыта. Круглосуточный мониторинг и быстрое реагирование на инциденты.",
-}: HeroSectionProps) {
+const DEFAULT_TITLE = "Надёжный IT-аутсорсинг для вашего бизнеса";
+const DEFAULT_SUBTITLE =
+  "Обслуживание компьютеров, серверов и сетей. Более 10 лет опыта. Круглосуточный мониторинг и быстрое реагирование на инциденты.";
+
+export function HeroSection({ title, subtitle }: HeroSectionProps) {
   const { openCallback } = useCallbackModal();
+
+  const heroTitle = title?.trim() ? title : DEFAULT_TITLE;
+  const heroSubtitle = subtitle?.trim() ? subtitle : DEFAULT_SUBTITLE;
 
   return (
     <section className="hero-gradient relative overflow-hidden text-white">
@@ -33,10 +37,10 @@ export function HeroSection({
             IT-Outsourcing — ваш IT-отдел на аутсорсе
           </span>
           <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            {title}
+            {heroTitle}
           </h1>
           <p className="mx-auto mb-10 max-w-2xl text-lg text-white/80 md:text-xl">
-            {subtitle}
+            {heroSubtitle}
           </p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button

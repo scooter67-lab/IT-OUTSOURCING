@@ -1,3 +1,4 @@
+import { ThemeProvider } from "@wrksz/themes/next";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { AppProviders } from "@/components/providers/app-providers";
@@ -13,15 +14,17 @@ export default async function PublicLayout({
   const settings = await getSiteSettings();
 
   return (
-    <AppProviders>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }}
       />
-      <VisitTracker />
-      <Header phone={settings.phone} />
-      <main className="flex-1">{children}</main>
-      <Footer settings={settings} />
-    </AppProviders>
+      <AppProviders>
+        <VisitTracker />
+        <Header phone={settings.phone} />
+        <main className="flex-1">{children}</main>
+        <Footer settings={settings} />
+      </AppProviders>
+    </ThemeProvider>
   );
 }

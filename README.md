@@ -1,36 +1,188 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IT-Outsourcing — Корпоративный сайт
 
-## Getting Started
+Современный адаптивный корпоративный сайт для IT-компании с административной панелью, SEO-оптимизацией и CMS-функционалом.
 
-First, run the development server:
+## Технологии
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Frontend:** Next.js 16, TypeScript, Tailwind CSS 4, Framer Motion
+- **UI:** Shadcn-style компоненты, Lucide Icons
+- **Backend:** Next.js API Routes
+- **БД:** PostgreSQL + Prisma ORM
+- **Auth:** NextAuth.js v5 (Credentials)
+- **Тема:** Светлая / тёмная (next-themes)
+
+## Структура проекта
+
+```
+src/
+├── app/
+│   ├── (public)/          # Публичные страницы
+│   │   ├── page.tsx       # Главная
+│   │   ├── about/         # О компании
+│   │   ├── services/      # Услуги (+ [slug])
+│   │   ├── programs/      # Программы
+│   │   ├── reviews/       # Отзывы
+│   │   ├── contacts/      # Контакты
+│   │   ├── privacy/       # Политика конфиденциальности
+│   │   └── terms/         # Пользовательское соглашение
+│   ├── admin/             # Админ-панель
+│   │   ├── login/         # Авторизация
+│   │   └── (dashboard)/   # Dashboard, CRUD разделы
+│   └── api/               # API маршруты
+├── components/            # React компоненты
+├── lib/                   # Утилиты, auth, prisma, seo
+└── types/                 # TypeScript типы
+prisma/
+├── schema.prisma          # Схема БД
+├── migrations/            # SQL миграции
+└── seed.ts                # Начальные данные
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Быстрый старт
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Установка зависимостей
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+```
 
-## Learn More
+### 2. Настройка окружения
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cp .env.example .env
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Отредактируйте `.env`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+DATABASE_URL="postgresql://postgres:password@localhost:5432/it_outsourcing?schema=public"
+AUTH_SECRET="your-secure-random-string-min-32-chars"
+AUTH_URL="http://localhost:3000"
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+ADMIN_EMAIL="admin@it-outsourcing.ru"
+ADMIN_PASSWORD="admin123"
+```
 
-## Deploy on Vercel
+Сгенерировать `AUTH_SECRET`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+openssl rand -base64 32
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. База данных
+
+Убедитесь, что PostgreSQL запущен, затем:
+
+```bash
+# Применить миграции
+npm run db:migrate
+
+# Заполнить начальными данными
+npm run db:seed
+```
+
+Альтернатива без миграций (для разработки):
+
+```bash
+npm run db:push
+npm run db:seed
+```
+
+### 4. Запуск
+
+```bash
+# Режим разработки
+npm run dev
+
+# Production сборка
+npm run build
+npm start
+```
+
+Сайт: [http://localhost:3000](http://localhost:3000)  
+Админ-панель: [http://localhost:3000/admin](http://localhost:3000/admin)
+
+**Логин по умолчанию:** `admin@it-outsourcing.ru` / `admin123`
+
+## Функционал
+
+### Публичный сайт
+
+- Главная с Hero, преимуществами, услугами, отзывами, CTA
+- Страница «О компании» с историей, миссией, статистикой, командой
+- Каталог услуг с детальными страницами (SEO-friendly URL)
+- Раздел программ и полезных сервисов
+- Отзывы клиентов (только одобренные)
+- Контакты с картой и формой обратной связи
+- Модальное окно «Обратный звонок»
+- Cookie-уведомление
+- Тёмная / светлая тема
+- Анимации Framer Motion
+
+### Админ-панель (`/admin`)
+
+| Раздел | Функции |
+|--------|---------|
+| Dashboard | Статистика заявок, отзывов, программ, посещений |
+| Страницы | Редактирование главной, «О компании», контактов |
+| Услуги | CRUD услуг с ценами и преимуществами |
+| Программы | CRUD программ + полезные ссылки |
+| Отзывы | Модерация (На модерации / Одобрен / Отклонён) |
+| Заявки | Просмотр, поиск, фильтрация, смена статуса |
+| SEO | Meta Title, Description, OG, Canonical |
+| Настройки | Контакты, карта, мессенджеры |
+
+### SEO
+
+- SSR/SSG через Next.js App Router
+- `robots.txt` и `sitemap.xml` (динамические)
+- Meta Title, Description, Open Graph, Canonical URL
+- Schema.org (Organization, BreadcrumbList, Service)
+- Хлебные крошки с микроразметкой
+- Редактирование SEO через админ-панель
+
+## API маршруты
+
+| Метод | Путь | Описание |
+|-------|------|----------|
+| POST | `/api/requests/contact` | Форма обратной связи |
+| POST | `/api/requests/callback` | Обратный звонок |
+| POST | `/api/analytics/visit` | Трекинг посещений |
+| GET/POST | `/api/admin/services` | CRUD услуг |
+| GET/POST | `/api/admin/programs` | CRUD программ |
+| GET/POST | `/api/admin/reviews` | CRUD отзывов |
+| GET | `/api/admin/requests` | Список заявок |
+| GET/POST | `/api/admin/seo` | SEO метаданные |
+| GET/PUT | `/api/admin/settings` | Настройки сайта |
+
+## Скрипты
+
+```bash
+npm run dev          # Разработка
+npm run build        # Production сборка
+npm run start        # Запуск production
+npm run lint         # ESLint
+npm run format       # Prettier
+npm run db:migrate   # Миграции
+npm run db:seed      # Seed данные
+npm run db:studio    # Prisma Studio
+```
+
+## Деплой
+
+1. Создайте PostgreSQL базу (Supabase, Neon, Railway и т.д.)
+2. Установите переменные окружения на хостинге
+3. Выполните `npx prisma migrate deploy && npx prisma db seed`
+4. Деплой на Vercel / VPS
+
+## Безопасность
+
+- Honeypot-защита форм от спама
+- JWT-сессии NextAuth
+- Middleware-защита `/admin` и `/api/admin`
+- `robots.txt` блокирует индексацию админки
+- Пароли хешируются bcrypt (12 rounds)
+
+## Лицензия
+
+Private — IT-Outsourcing © 2026

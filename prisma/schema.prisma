@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         UserRole @default(ADMIN)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum UserRole {
+  ADMIN
+  SUPER_ADMIN
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  shortDesc   String
+  description String   @db.Text
+  benefits    String[]
+  price       String   @default("По запросу")
+  icon        String   @default("server")
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  seo SeoMeta?
+}
+
+model Program {
+  id           String          @id @default(cuid())
+  name         String
+  description  String          @db.Text
+  version      String?
+  category     ProgramCategory
+  icon         String          @default("package")
+  downloadUrl  String?
+  officialUrl  String?
+  updatedAt    DateTime        @default(now())
+  isActive     Boolean         @default(true)
+  order        Int             @default(0)
+  createdAt    DateTime        @default(now())
+}
+
+enum ProgramCategory {
+  REMOTE_ACCESS
+  DIAGNOSTICS
+  ANTIVIRUS
+  NETWORK
+  BROWSER
+  OFFICE
+  DRIVERS
+  OTHER
+}
+
+model UsefulLink {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  url         String
+  icon        String   @default("link")
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Review {
+  id         String       @id @default(cuid())
+  clientName String
+  company    String?
+  text       String       @db.Text
+  rating     Int          @default(5)
+  photoUrl   String?
+  status     ReviewStatus @default(PENDING)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Request {
+  id        String        @id @default(cuid())
+  type      RequestType
+  name      String
+  phone     String?
+  email     String?
+  message   String?       @db.Text
+  comment   String?       @db.Text
+  status    RequestStatus @default(NEW)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+enum RequestType {
+  CONTACT
+  CALLBACK
+  CONSULTATION
+}
+
+enum RequestStatus {
+  NEW
+  IN_PROGRESS
+  COMPLETED
+}
+
+model PageContent {
+  id        String   @id @default(cuid())
+  pageKey   PageKey  @unique
+  content   Json
+  updatedAt DateTime @updatedAt
+}
+
+enum PageKey {
+  HOME
+  ABOUT
+  CONTACTS
+}
+
+model SeoMeta {
+  id              String   @id @default(cuid())
+  path            String   @unique
+  title           String
+  description     String   @db.Text
+  keywords        String?
+  ogTitle         String?
+  ogDescription   String?  @db.Text
+  ogImage         String?
+  canonicalUrl    String?
+  noIndex         Boolean  @default(false)
+  schemaJson      Json?
+  updatedAt       DateTime @updatedAt
+  serviceId       String?  @unique
+  service         Service? @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+}
+
+model SiteSettings {
+  id             String   @id @default("default")
+  companyName    String   @default("IT-Outsourcing")
+  phone          String   @default("+7 (700) 494-41-23")
+  email          String   @default("info@it-outsourcing.ru")
+  address        String   @default("г. Москва")
+  whatsapp       String?
+  telegram       String?
+  workSchedule   String   @default("Пн-Пт: 9:00 - 18:00")
+  mapEmbedUrl    String?
+  mapLatitude    Float?
+  mapLongitude   Float?
+  socialLinks    Json?
+  updatedAt      DateTime @updatedAt
+}
+
+model Visit {
+  id        String   @id @default(cuid())
+  path      String
+  userAgent String?
+  referer   String?
+  ipHash    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([path])
+}

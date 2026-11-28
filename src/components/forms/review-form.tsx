@@ -83,7 +83,7 @@ export function ReviewForm({ compact = false }: ReviewFormProps) {
         </div>
         <div>
           <Label htmlFor="review-company">Компания</Label>
-          <Input id="review-company" {...register("company")} placeholder="ООО «Компания»" />
+          <Input id="review-company" {...register("company")} placeholder="ТОО «Компания»" />
         </div>
       </div>
 

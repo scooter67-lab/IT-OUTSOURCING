@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { PageHeader } from "@/components/layout/page-header";
+import { Card } from "@/components/ui/card";
 import { buildMetadata, getSeoForPath } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,16 +10,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function PrivacyPage() {
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-12">
-      <Breadcrumbs items={[{ label: "Политика конфиденциальности" }]} />
-      <h1 className="mb-8 text-4xl font-bold">Политика конфиденциальности</h1>
-      <div className="prose prose-slate dark:prose-invert max-w-none space-y-4 text-muted-foreground">
+    <>
+      <PageHeader breadcrumbs={[{ label: "Политика конфиденциальности" }]} title="Политика конфиденциальности" />
+      <div className="container mx-auto max-w-3xl px-4 py-12 md:py-16">
+      <Card className="space-y-4 p-7 leading-relaxed text-muted-foreground md:p-10 [&_h2]:pt-2">
         <p>Дата вступления в силу: {new Date().toLocaleDateString("ru-RU")}</p>
         <h2 className="text-xl font-semibold text-foreground">1. Общие положения</h2>
         <p>
           Настоящая Политика конфиденциальности определяет порядок обработки и защиты персональных
-          данных пользователей сайта IT-Outsourcing (далее — «Сайт»), принадлежащего компании
-          IT-Outsourcing (далее — «Компания»).
+          данных пользователей сайта ITSupport24 (далее — «Сайт»), принадлежащего компании
+          ITSupport24 (далее — «Компания»).
         </p>
         <h2 className="text-xl font-semibold text-foreground">2. Собираемые данные</h2>
         <p>
@@ -43,9 +44,10 @@ export default function PrivacyPage() {
         </p>
         <h2 className="text-xl font-semibold text-foreground">6. Контакты</h2>
         <p>
-          По вопросам обработки персональных данных обращайтесь: info@it-outsourcing.ru
+          По вопросам обработки персональных данных обращайтесь: info@itsupport24.kz
         </p>
+      </Card>
       </div>
-    </div>
+    </>
   );
 }

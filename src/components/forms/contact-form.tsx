@@ -92,7 +92,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         />
         {errors.message && <p className="mt-1 text-xs text-destructive">{errors.message.message}</p>}
       </div>
-      <Button type="submit" size={compact ? "default" : "lg"} disabled={isSubmitting}>
+      <Button type="submit" variant="gradient" size={compact ? "lg" : "xl"} className="w-full sm:w-auto" disabled={isSubmitting}>
         {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Отправить заявку"}
       </Button>
       {error && <p className="text-sm text-destructive">{error}</p>}

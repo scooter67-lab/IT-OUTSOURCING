@@ -15,7 +15,7 @@ export interface SeoData {
 }
 
 const defaults: SeoData = {
-  title: "IT-Outsourcing — IT-аутсорсинг и обслуживание компьютеров",
+  title: "ITSupport24 — IT-аутсорсинг и обслуживание компьютеров",
   description:
     "Профессиональный IT-аутсорсинг для бизнеса. Обслуживание компьютеров, серверов, сетей. Более 10 лет опыта. Круглосуточный мониторинг.",
   keywords: "IT-аутсорсинг, обслуживание компьютеров, IT поддержка",
@@ -57,7 +57,7 @@ export function buildMetadata(seo: SeoData, path = "/"): Metadata {
       title: seo.ogTitle ?? seo.title,
       description: seo.ogDescription ?? seo.description,
       url: canonical,
-      siteName: process.env.NEXT_PUBLIC_SITE_NAME ?? "IT-Outsourcing",
+      siteName: process.env.NEXT_PUBLIC_SITE_NAME ?? "ITSupport24",
       locale: "ru_RU",
       type: "website",
       images: [{ url: ogImage, width: 1200, height: 630, alt: seo.title }],
@@ -75,7 +75,7 @@ export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "IT-Outsourcing",
+    name: "ITSupport24",
     url: getBaseUrl(),
     logo: `${getBaseUrl()}/logo.png`,
     description: defaults.description,
@@ -114,7 +114,7 @@ export function serviceSchema(service: {
     url: `${getBaseUrl()}/services/${service.slug}`,
     provider: {
       "@type": "Organization",
-      name: "IT-Outsourcing",
+      name: "ITSupport24",
     },
     offers: {
       "@type": "Offer",

@@ -3,7 +3,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { AppProviders } from "@/components/providers/app-providers";
 import { VisitTracker } from "@/components/analytics/visit-tracker";
-import { getSiteSettings } from "@/lib/data";
+import { getActiveServices, getSiteSettings } from "@/lib/data";
 import { organizationSchema } from "@/lib/seo";
 
 export default async function PublicLayout({
@@ -11,17 +11,20 @@ export default async function PublicLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const settings = await getSiteSettings();
+  const [settings, services] = await Promise.all([getSiteSettings(), getActiveServices()]);
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }}
       />
       <AppProviders>
         <VisitTracker />
-        <Header phone={settings.phone} />
+        <Header
+          phone={settings.phone}
+          services={services.map(({ title, slug }) => ({ title, slug }))}
+        />
         <main className="flex-1">{children}</main>
         <Footer settings={settings} />
       </AppProviders>

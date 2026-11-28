@@ -1,4 +1,4 @@
-# IT-Outsourcing — Корпоративный сайт
+# ITSupport24 — Корпоративный сайт
 
 Современный адаптивный корпоративный сайт для IT-компании с административной панелью, SEO-оптимизацией и CMS-функционалом.
 
@@ -55,11 +55,11 @@ cp .env.example .env
 Отредактируйте `.env`:
 
 ```env
-DATABASE_URL="postgresql://postgres:password@localhost:5432/it_outsourcing?schema=public"
+DATABASE_URL="postgresql://postgres:password@localhost:5432/itsupport24?schema=public"
 AUTH_SECRET="your-secure-random-string-min-32-chars"
 AUTH_URL="http://localhost:3000"
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
-ADMIN_EMAIL="admin@it-outsourcing.ru"
+ADMIN_EMAIL="admin@itsupport24.kz"
 ADMIN_PASSWORD="admin123"
 ```
 
@@ -102,7 +102,7 @@ npm start
 Сайт: [http://localhost:3000](http://localhost:3000)  
 Админ-панель: [http://localhost:3000/admin](http://localhost:3000/admin)
 
-**Логин по умолчанию:** `admin@it-outsourcing.ru` / `admin123`
+**Логин по умолчанию:** `admin@itsupport24.kz` / `admin123`
 
 ## Функционал
 
@@ -185,4 +185,4 @@ npm run db:studio    # Prisma Studio
 
 ## Лицензия
 
-Private — IT-Outsourcing © 2026
+Private — ITSupport24 © 2026

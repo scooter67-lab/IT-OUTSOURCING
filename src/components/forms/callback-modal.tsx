@@ -91,7 +91,7 @@ export function CallbackModal({
               <Label htmlFor="cb-comment">Комментарий</Label>
               <Textarea id="cb-comment" {...register("comment")} placeholder="Кратко опишите задачу" />
             </div>
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
+            <Button type="submit" variant="gradient" size="lg" className="w-full" disabled={isSubmitting}>
               {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Отправить"}
             </Button>
             {error && <p className="text-sm text-destructive">{error}</p>}

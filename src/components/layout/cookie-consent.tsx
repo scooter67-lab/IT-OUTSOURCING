@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-const COOKIE_KEY = "it-outsourcing-cookie-consent";
+const COOKIE_KEY = "itsupport24-cookie-consent";
 const CONSENT_EVENT = "cookie-consent-change";
 
 function getConsent() {

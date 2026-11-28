@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 function devAdminFallback(email: string, password: string) {
   if (process.env.NODE_ENV !== "development") return null;
 
-  const adminEmail = (process.env.ADMIN_EMAIL ?? "admin@it-outsourcing.ru").trim().toLowerCase();
+  const adminEmail = (process.env.ADMIN_EMAIL ?? "admin@itsupport24.kz").trim().toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD ?? "admin123";
 
   if (email !== adminEmail || password !== adminPassword) return null;

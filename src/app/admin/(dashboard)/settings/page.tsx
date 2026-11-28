@@ -32,8 +32,8 @@ export default function AdminSettingsPage() {
     telegram: "",
     workSchedule: "",
     mapEmbedUrl: "",
-    mapLatitude: 55.7558,
-    mapLongitude: 37.6173,
+    mapLatitude: 43.2294452,
+    mapLongitude: 76.9252649,
   });
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);

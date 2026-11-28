@@ -143,10 +143,10 @@ CREATE TABLE "SeoMeta" (
 -- CreateTable
 CREATE TABLE "SiteSettings" (
     "id" TEXT NOT NULL,
-    "companyName" TEXT NOT NULL DEFAULT 'IT-Outsourcing',
+    "companyName" TEXT NOT NULL DEFAULT 'ITSupport24',
     "phone" TEXT NOT NULL DEFAULT '+7 (999) 000-00-00',
-    "email" TEXT NOT NULL DEFAULT 'info@it-outsourcing.ru',
-    "address" TEXT NOT NULL DEFAULT 'г. Москва',
+    "email" TEXT NOT NULL DEFAULT 'info@itsupport24.kz',
+    "address" TEXT NOT NULL DEFAULT 'г. Алматы',
     "whatsapp" TEXT,
     "telegram" TEXT,
     "workSchedule" TEXT NOT NULL DEFAULT 'Пн-Пт: 9:00 - 18:00',

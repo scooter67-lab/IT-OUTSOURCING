@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d2ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00d2ff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0078ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00d2ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00d2ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Circuit paths -->
+  <path d="M80 120 L200 120 L200 200 L340 200" stroke="url(#lineGrad)" stroke-width="1" opacity="0.4"/>
+  <path d="M120 280 L280 280 L280 360 L420 360" stroke="url(#lineGrad)" stroke-width="1" opacity="0.3"/>
+  <path d="M60 450 L180 450 L180 520 L300 520 L300 600" stroke="url(#lineGrad)" stroke-width="1" opacity="0.35"/>
+  <path d="M200 650 L350 650 L350 720" stroke="url(#lineGrad)" stroke-width="1" opacity="0.25"/>
+  <path d="M400 100 L500 100 L500 180 L620 180" stroke="url(#lineGrad)" stroke-width="1" opacity="0.2"/>
+  <path d="M500 400 L600 400 L600 480 L720 480" stroke="url(#lineGrad)" stroke-width="1" opacity="0.2"/>
+
+  <!-- Nodes -->
+  <circle cx="200" cy="120" r="3" fill="url(#nodeGlow)"/>
+  <circle cx="340" cy="200" r="2.5" fill="url(#nodeGlow)"/>
+  <circle cx="280" cy="280" r="2" fill="url(#nodeGlow)"/>
+  <circle cx="420" cy="360" r="2.5" fill="url(#nodeGlow)"/>
+  <circle cx="180" cy="450" r="2" fill="url(#nodeGlow)"/>
+  <circle cx="300" cy="520" r="3" fill="url(#nodeGlow)"/>
+  <circle cx="350" cy="650" r="2" fill="url(#nodeGlow)"/>
+  <circle cx="500" cy="100" r="2" fill="url(#nodeGlow)"/>
+  <circle cx="620" cy="180" r="2.5" fill="url(#nodeGlow)"/>
+
+  <!-- Scattered particles -->
+  <circle cx="150" cy="350" r="1.5" fill="#00d2ff" opacity="0.5"/>
+  <circle cx="250" cy="180" r="1" fill="#00d2ff" opacity="0.4"/>
+  <circle cx="90" cy="580" r="1.5" fill="#0078ff" opacity="0.45"/>
+  <circle cx="320" cy="500" r="1" fill="#00d2ff" opacity="0.35"/>
+  <circle cx="180" cy="750" r="1.5" fill="#0078ff" opacity="0.3"/>
+  <circle cx="450" cy="300" r="1" fill="#00d2ff" opacity="0.3"/>
+  <circle cx="380" cy="550" r="1.5" fill="#00d2ff" opacity="0.25"/>
+  <circle cx="550" cy="250" r="1" fill="#0078ff" opacity="0.3"/>
+  <circle cx="100" cy="220" r="1" fill="#00d2ff" opacity="0.5"/>
+  <circle cx="280" cy="420" r="1.5" fill="#0078ff" opacity="0.35"/>
+</svg>

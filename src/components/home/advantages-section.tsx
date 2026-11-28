@@ -11,21 +11,22 @@ const iconMap = {
   shield: Shield,
 };
 
+/** Compact strip of company advantages: one glass panel instead of six separate cards. */
 export function AdvantagesSection() {
   return (
-    <section className="border-b border-border bg-muted/30 py-16">
+    <section className="relative -mt-px pb-4 pt-4 md:pt-0">
       <div className="container mx-auto px-4">
-        <StaggerContainer className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <StaggerContainer className="grid grid-cols-1 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card/80 backdrop-blur-md sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3 xl:grid-cols-6 xl:divide-x dark:bg-gradient-to-b dark:from-[#0a1b35]/90 dark:to-[#061223]/90">
           {ADVANTAGES.map((item) => {
             const Icon = iconMap[item.icon as keyof typeof iconMap];
             return (
-              <StaggerItem key={item.title}>
-                <div className="flex flex-col items-center rounded-xl border border-border bg-card p-6 text-center transition-shadow hover:shadow-md">
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="mb-1 text-sm font-semibold">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground">{item.description}</p>
+              <StaggerItem key={item.title} className="group flex items-start gap-4 p-6 transition-colors hover:bg-primary/[0.04] xl:flex-col xl:gap-3">
+                <div className="icon-tile h-11 w-11 transition-transform duration-300 group-hover:scale-110">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="mb-1 text-[15px] font-semibold leading-snug">{item.title}</h3>
+                  <p className="text-sm leading-snug text-muted-foreground">{item.description}</p>
                 </div>
               </StaggerItem>
             );

@@ -9,6 +9,7 @@ interface LogoMarkProps {
 
 export function LogoMark({ className }: LogoMarkProps) {
   const gradientId = useId().replace(/:/g, "");
+  const stroke = `url(#${gradientId})`;
 
   return (
     <svg
@@ -19,49 +20,35 @@ export function LogoMark({ className }: LogoMarkProps) {
       className={cn("shrink-0", className)}
     >
       <defs>
-        <linearGradient id={gradientId} x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradientId} x1="4" y1="8" x2="44" y2="44" gradientUnits="userSpaceOnUse">
           <stop stopColor="#22d3ee" />
           <stop offset="0.55" stopColor="#0ea5e9" />
           <stop offset="1" stopColor="#2563eb" />
         </linearGradient>
       </defs>
 
+      {/* Cloud outline, open at the bottom where the circuit traces exit */}
       <path
-        d="M10.5 14.5C10.5 14.5 12 11.5 16 9.5C20.5 7.2 26 7 30.5 9.5C36 12.5 39 18 39 24C39 30 36 35.5 30.5 38.5C26 40.8 20.5 41 16 39C12.5 37.5 10.5 34.5 10.5 34.5"
-        stroke={`url(#${gradientId})`}
+        d="M18.5 36H14C9 36 5 32.4 5 28C5 23.9 8.2 20.6 12.6 20.1C13.3 14.4 18.1 10 24 10C29.6 10 34.3 13.9 35.4 19.3C39.8 19.8 43 23.5 43 28C43 32.4 39.4 36 35 36H29.5"
+        stroke={stroke}
         strokeWidth="3"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
 
-      <circle cx="6" cy="17" r="2.25" fill={`url(#${gradientId})`} />
-      <circle cx="5" cy="24" r="2.25" fill={`url(#${gradientId})`} />
-      <circle cx="6" cy="31" r="2.25" fill={`url(#${gradientId})`} />
-
+      {/* Circuit traces */}
       <path
-        d="M8 17H13M7 24H13M8 31H13"
-        stroke={`url(#${gradientId})`}
+        d="M24 21V42M19.5 25V31L17 33.5V40M28.5 25V31L31 33.5V40"
+        stroke={stroke}
         strokeWidth="2.25"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
-
-      <rect
-        x="20"
-        y="12"
-        width="8"
-        height="24"
-        rx="2"
-        fill={`url(#${gradientId})`}
-        fillOpacity="0.15"
-        stroke={`url(#${gradientId})`}
-        strokeWidth="2"
-      />
-
-      <path
-        d="M22.5 19.5H25.5M22.5 24H25.5M22.5 28.5H25.5"
-        stroke={`url(#${gradientId})`}
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
+      <circle cx="24" cy="20" r="2.25" fill={stroke} />
+      <circle cx="19.5" cy="24" r="2.25" fill={stroke} />
+      <circle cx="28.5" cy="24" r="2.25" fill={stroke} />
+      <circle cx="17" cy="41.5" r="1.75" fill={stroke} />
+      <circle cx="31" cy="41.5" r="1.75" fill={stroke} />
     </svg>
   );
 }

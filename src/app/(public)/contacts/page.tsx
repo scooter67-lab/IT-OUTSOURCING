@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, MessageCircle, Phone, Clock, Send } from "lucide-react";
-import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { PageHeader } from "@/components/layout/page-header";
 import { FadeIn } from "@/components/motion/fade-in";
 import { ContactForm } from "@/components/forms/contact-form";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { getPageContent, getSiteSettings } from "@/lib/data";
 import { buildMetadata, getSeoForPath } from "@/lib/seo";
 
@@ -28,29 +28,29 @@ export default async function ContactsPage() {
       : "";
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <Breadcrumbs items={[{ label: "Контакты" }]} />
+    <>
+      <PageHeader
+        breadcrumbs={[{ label: "Контакты" }]}
+        title="Контакты"
+        description={
+          <>
+            <p>Свяжитесь с нами любым удобным способом</p>
+            {extraInfo && <p className="mt-3 whitespace-pre-line text-base">{extraInfo}</p>}
+          </>
+        }
+      />
 
-      <FadeIn>
-        <h1 className="mb-4 text-4xl font-bold">Контакты</h1>
-        <p className={`max-w-3xl text-lg text-muted-foreground ${extraInfo ? "mb-4" : "mb-12"}`}>
-          Свяжитесь с нами любым удобным способом
-        </p>
-        {extraInfo && (
-          <p className="mb-12 max-w-3xl whitespace-pre-line text-muted-foreground">{extraInfo}</p>
-        )}
-      </FadeIn>
-
+      <div className="container mx-auto px-4 py-12 md:py-16">
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-6">
-          <Card>
-            <CardContent className="space-y-4 p-6">
+          <Card className="p-7">
+            <div className="grid gap-5 sm:grid-cols-2">
               <ContactItem icon={MapPin} label="Адрес" value={settings.address} />
               <ContactItem
                 icon={Phone}
                 label="Телефон"
                 value={settings.phone}
-                href={`tel:${settings.phone.replace(/\D/g, "")}`}
+                href={`tel:+${settings.phone.replace(/\D/g, "")}`}
               />
               <ContactItem
                 icon={Mail}
@@ -75,10 +75,10 @@ export default async function ContactsPage() {
                 />
               )}
               <ContactItem icon={Clock} label="График работы" value={settings.workSchedule} />
-            </CardContent>
+            </div>
           </Card>
 
-          <div className="overflow-hidden rounded-xl border border-border">
+          <div className="overflow-hidden rounded-2xl border border-border">
             <iframe
               src={mapUrl}
               width="100%"
@@ -92,15 +92,14 @@ export default async function ContactsPage() {
         </div>
 
         <FadeIn delay={0.1}>
-          <Card>
-            <CardContent className="p-6">
-              <h2 className="mb-4 text-xl font-semibold">Форма обратной связи</h2>
-              <ContactForm />
-            </CardContent>
+          <Card className="p-7 md:p-9">
+            <h2 className="mb-6 font-display text-2xl font-extrabold">Форма обратной связи</h2>
+            <ContactForm />
           </Card>
         </FadeIn>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -116,16 +115,18 @@ function ContactItem({
   href?: string;
 }) {
   return (
-    <div className="flex items-start gap-3">
-      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-      <div>
+    <div className="flex items-start gap-4">
+      <div className="icon-tile h-11 w-11">
+        <Icon className="h-5 w-5" />
+      </div>
+      <div className="min-w-0">
         <p className="text-sm text-muted-foreground">{label}</p>
         {href ? (
-          <a href={href} className="font-medium hover:text-primary" target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
+          <a href={href} className="break-words font-semibold transition-colors hover:text-primary" target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
             {value}
           </a>
         ) : (
-          <p className="font-medium">{value}</p>
+          <p className="font-semibold">{value}</p>
         )}
       </div>
     </div>

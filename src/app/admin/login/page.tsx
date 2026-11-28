@@ -26,7 +26,7 @@ export default function AdminLoginPage() {
   } = useForm<FormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: "admin@it-outsourcing.ru",
+      email: "admin@itsupport24.kz",
       password: "admin123",
     },
   });

@@ -141,7 +141,7 @@ const services = [
 ];
 
 async function main() {
-  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@it-outsourcing.ru";
+  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@itsupport24.kz";
   const adminPassword = process.env.ADMIN_PASSWORD ?? "admin123";
   const passwordHash = await bcrypt.hash(adminPassword, 12);
 
@@ -155,15 +155,15 @@ async function main() {
     where: { id: "default" },
     create: {
       id: "default",
-      companyName: "IT-Outsourcing",
+      companyName: "ITSupport24",
       phone: "+7 (700) 494-41-23",
-      email: "info@it-outsourcing.ru",
-      address: "г. Москва, ул. Тверская, д. 10, офис 305",
+      email: "info@itsupport24.kz",
+      address: "г. Алматы, мкр. Коктем-1, д. 15",
       whatsapp: "+77004944123",
-      telegram: "@itoutsourcing",
+      telegram: "@itsupport24",
       workSchedule: "Пн-Пт: 9:00 - 18:00, Сб-Вс: по договорённости",
-      mapLatitude: 55.7558,
-      mapLongitude: 37.6173,
+      mapLatitude: 43.2294452,
+      mapLongitude: 76.9252649,
     },
     update: {
       phone: "+7 (700) 494-41-23",
@@ -215,7 +215,7 @@ async function main() {
   }
 
   const reviews = [
-    { clientName: "Игорь Смирнов", company: "ООО «ТехноПром»", text: "Сотрудничаем с IT-Outsourcing уже 3 года. Быстрое реагирование, профессиональный подход. Рекомендую!", rating: 5, status: "APPROVED" as const },
+    { clientName: "Игорь Смирнов", company: "ООО «ТехноПром»", text: "Сотрудничаем с ITSupport24 уже 3 года. Быстрое реагирование, профессиональный подход. Рекомендую!", rating: 5, status: "APPROVED" as const },
     { clientName: "Анна Волкова", company: "ИП Волкова", text: "Отличная команда! Настроили всю IT-инфраструктуру офиса за несколько дней. Всё работает стабильно.", rating: 5, status: "APPROVED" as const },
     { clientName: "Сергей Козлов", company: "ООО «СтройМастер»", text: "Перешли на аутсорсинг IT и сократили расходы на 40%. При этом качество обслуживания только выросло.", rating: 5, status: "APPROVED" as const },
     { clientName: "Елена Морозова", company: "Клиника «Здоровье+»", text: "Надёжный партнёр для медицинской организации. Соблюдают все требования по защите данных.", rating: 4, status: "APPROVED" as const },
@@ -227,14 +227,14 @@ async function main() {
   }
 
   const seoPages = [
-    { path: "/", title: "IT-Outsourcing — IT-аутсорсинг и обслуживание компьютеров", description: "Профессиональный IT-аутсорсинг для бизнеса. Обслуживание компьютеров, серверов, сетей. Более 10 лет опыта." },
-    { path: "/about", title: "О компании IT-Outsourcing", description: "IT-Outsourcing — надёжный IT-партнёр с 2014 года. Более 100 клиентов, 500+ устройств." },
+    { path: "/", title: "ITSupport24 — IT-аутсорсинг и обслуживание компьютеров", description: "Профессиональный IT-аутсорсинг для бизнеса. Обслуживание компьютеров, серверов, сетей. Более 10 лет опыта." },
+    { path: "/about", title: "О компании ITSupport24", description: "ITSupport24 — надёжный IT-партнёр с 2014 года. Более 100 клиентов, 500+ устройств." },
     { path: "/services", title: "IT-услуги для бизнеса", description: "Полный спектр IT-услуг: аутсорсинг, серверы, сети, Wi-Fi, видеонаблюдение, IP-телефония." },
     { path: "/programs", title: "Полезные программы и утилиты", description: "Скачайте программы для удалённого подключения, диагностики и обслуживания IT-инфраструктуры." },
-    { path: "/reviews", title: "Отзывы клиентов IT-Outsourcing", description: "Отзывы наших клиентов о качестве IT-обслуживания." },
-    { path: "/contacts", title: "Контакты IT-Outsourcing", description: "Свяжитесь с нами: телефон, email, WhatsApp, Telegram. Форма обратной связи." },
-    { path: "/privacy", title: "Политика конфиденциальности", description: "Политика обработки персональных данных IT-Outsourcing." },
-    { path: "/terms", title: "Пользовательское соглашение", description: "Условия использования сайта IT-Outsourcing." },
+    { path: "/reviews", title: "Отзывы клиентов ITSupport24", description: "Отзывы наших клиентов о качестве IT-обслуживания." },
+    { path: "/contacts", title: "Контакты ITSupport24", description: "Свяжитесь с нами: телефон, email, WhatsApp, Telegram. Форма обратной связи." },
+    { path: "/privacy", title: "Политика конфиденциальности", description: "Политика обработки персональных данных ITSupport24." },
+    { path: "/terms", title: "Пользовательское соглашение", description: "Условия использования сайта ITSupport24." },
   ];
 
   for (const seo of seoPages) {

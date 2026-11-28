@@ -5,40 +5,39 @@
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
-  --primary: #0ea5e9;
+  --primary: #0a74f0;
   --primary-foreground: #ffffff;
   --secondary: #e2e8f0;
   --secondary-foreground: #1e293b;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
-  --accent: #06b6d4;
+  --accent: #00a8e0;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --border: #e2e8f0;
   --input: #e2e8f0;
-  --ring: #0ea5e9;
+  --ring: #0a74f0;
   --radius: 0.75rem;
-  --hero-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0c4a6e 100%);
 }
 
+/* Brand palette from the design brief */
 .dark {
-  --background: #020617;
-  --foreground: #f1f5f9;
-  --card: #0f172a;
-  --card-foreground: #f1f5f9;
-  --primary: #38bdf8;
-  --primary-foreground: #0f172a;
-  --secondary: #1e293b;
-  --secondary-foreground: #f1f5f9;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #22d3ee;
-  --accent-foreground: #0f172a;
+  --background: #030b19;
+  --foreground: #f5f8ff;
+  --card: #071426;
+  --card-foreground: #f5f8ff;
+  --primary: #00c8ff;
+  --primary-foreground: #031024;
+  --secondary: #0c1d38;
+  --secondary-foreground: #f5f8ff;
+  --muted: #0a1930;
+  --muted-foreground: #a6b4c8;
+  --accent: #087cff;
+  --accent-foreground: #ffffff;
   --destructive: #f87171;
-  --border: #1e293b;
-  --input: #1e293b;
-  --ring: #38bdf8;
-  --hero-gradient: linear-gradient(135deg, #020617 0%, #0f172a 50%, #164e63 100%);
+  --border: rgba(56, 148, 255, 0.16);
+  --input: rgba(56, 148, 255, 0.24);
+  --ring: #00c8ff;
 }
 
 @theme inline {
@@ -63,6 +62,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-inter);
+  --font-display: var(--font-montserrat);
 }
 
 * {
@@ -79,18 +79,53 @@ body {
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
-.hero-gradient {
-  background: var(--hero-gradient);
+/* Brand cyan → electric blue gradient text */
+.text-gradient {
+  background-image: linear-gradient(90deg, #00c8ff 0%, #087cff 100%);
+  background-clip: text;
+  color: transparent;
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Icon tile with a soft gradient fill and a blue edge */
+.icon-tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(0, 170, 255, 0.3);
+  background: linear-gradient(145deg, rgba(0, 200, 255, 0.16), rgba(8, 124, 255, 0.06));
+  color: var(--primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-.dark .glass {
-  background: rgba(15, 23, 42, 0.6);
+/* Faint network-dot pattern for section backgrounds */
+.bg-dots {
+  background-image: radial-gradient(circle, rgba(56, 148, 255, 0.14) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.hero-float {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+/* Fades all four edges of the hero illustration into the page background */
+.hero-illustration-mask {
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 18%, black 85%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
+  mask-composite: intersect;
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float {
+    animation: none;
+  }
 }
 
 @keyframes fade-in-up {

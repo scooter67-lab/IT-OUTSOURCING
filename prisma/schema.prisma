@@ -151,10 +151,10 @@ model SeoMeta {
 
 model SiteSettings {
   id             String   @id @default("default")
-  companyName    String   @default("IT-Outsourcing")
+  companyName    String   @default("ITSupport24")
   phone          String   @default("+7 (700) 494-41-23")
-  email          String   @default("info@it-outsourcing.ru")
-  address        String   @default("г. Москва")
+  email          String   @default("info@itsupport24.kz")
+  address        String   @default("г. Алматы")
   whatsapp       String?
   telegram       String?
   workSchedule   String   @default("Пн-Пт: 9:00 - 18:00")

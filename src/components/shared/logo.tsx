@@ -11,8 +11,8 @@ const sizeMap = {
     gap: "gap-2",
   },
   md: {
-    mark: "h-8 w-8 sm:h-9 sm:w-9",
-    text: "text-xs sm:text-sm",
+    mark: "h-9 w-9 sm:h-10 sm:w-10",
+    text: "text-base sm:text-xl",
     gap: "gap-2 sm:gap-2.5",
   },
   lg: {
@@ -47,7 +47,7 @@ export function Logo({
   const content = (
     <span
       className={cn(
-        "inline-flex items-center",
+        "inline-flex items-center text-foreground",
         gap,
         className,
       )}
@@ -56,15 +56,15 @@ export function Logo({
       {showText && (
         <span
           className={cn(
-            "select-none font-bold uppercase leading-none tracking-[0.14em]",
+            "select-none font-display font-extrabold uppercase leading-none tracking-wide",
             text,
             compact && "hidden sm:inline",
           )}
         >
-          <span className="bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 bg-clip-text text-transparent dark:from-cyan-300 dark:via-sky-400 dark:to-blue-400">
-            IT-
+          ITSupport
+          <span className="bg-gradient-to-r from-cyan-400 to-sky-500 bg-clip-text text-transparent">
+            24
           </span>
-          <span className="text-foreground">Outsourcing</span>
         </span>
       )}
     </span>

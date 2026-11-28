@@ -8,7 +8,7 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   const admin = await prisma.user.findUnique({
-    where: { email: "admin@it-outsourcing.ru" },
+    where: { email: "admin@itsupport24.kz" },
   });
 
   if (!admin) {

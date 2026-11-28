@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Quote } from "lucide-react";
 import { StarRating } from "@/components/shared/star-rating";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 
 interface ReviewCardProps {
   clientName: string;
@@ -13,32 +13,30 @@ interface ReviewCardProps {
 
 export function ReviewCard({ clientName, company, text, rating, photoUrl }: ReviewCardProps) {
   return (
-    <Card className="h-full">
-      <CardContent className="flex h-full flex-col p-6">
-        <Quote className="mb-3 h-8 w-8 text-primary/30" />
-        <p className="flex-1 text-sm leading-relaxed text-muted-foreground">&ldquo;{text}&rdquo;</p>
-        <div className="mt-4 flex items-center gap-3 border-t border-border pt-4">
-          {photoUrl ? (
-            <Image
-              src={photoUrl}
-              alt={clientName}
-              width={48}
-              height={48}
-              className="rounded-full object-cover"
-              loading="lazy"
-            />
-          ) : (
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-              {clientName.charAt(0)}
-            </div>
-          )}
-          <div>
-            <p className="font-medium">{clientName}</p>
-            {company && <p className="text-xs text-muted-foreground">{company}</p>}
-            <StarRating rating={rating} />
-          </div>
+    <Card className="flex h-full flex-col p-7 transition-colors duration-300 hover:border-primary/35">
+      <div className="mb-5 flex items-center justify-between">
+        <StarRating rating={rating} />
+        <Quote className="h-8 w-8 text-primary/25" />
+      </div>
+      <p className="flex-1 text-[15px] leading-relaxed text-foreground/85">{text}</p>
+      <div className="mt-6 flex items-center gap-3 border-t border-border pt-5">
+        {photoUrl ? (
+          <Image
+            src={photoUrl}
+            alt={clientName}
+            width={44}
+            height={44}
+            className="rounded-full object-cover ring-2 ring-primary/30"
+            loading="lazy"
+          />
+        ) : (
+          <div className="icon-tile h-11 w-11 rounded-full text-sm font-bold">{clientName.charAt(0)}</div>
+        )}
+        <div>
+          <p className="font-semibold">{clientName}</p>
+          {company && <p className="text-sm text-muted-foreground">{company}</p>}
         </div>
-      </CardContent>
+      </div>
     </Card>
   );
 }

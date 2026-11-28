@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
-import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { PageHeader } from "@/components/layout/page-header";
 import { FadeIn } from "@/components/motion/fade-in";
 import { ServiceIcon } from "@/components/shared/service-icon";
 import { ContactForm } from "@/components/forms/contact-form";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { getServiceBySlug, getActiveServices } from "@/lib/data";
 import { buildMetadata, getSeoForPath, serviceSchema } from "@/lib/seo";
 interface PageProps {
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildMetadata(
     {
       ...seo,
-      title: `${service.title} | IT-Outsourcing`,
+      title: `${service.title} | ITSupport24`,
       description: service.shortDesc,
     },
     `/services/${slug}`,
@@ -68,39 +68,41 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         }}
       />
 
-      <div className="container mx-auto px-4 py-12">
-        <Breadcrumbs
-          items={[
-            { label: "Услуги", href: "/services" },
-            { label: service.title },
-          ]}
-        />
+      <PageHeader
+        breadcrumbs={[
+          { label: "Услуги", href: "/services" },
+          { label: service.title },
+        ]}
+        title={
+          <span className="flex items-center gap-5">
+            <span className="icon-tile h-16 w-16 md:h-20 md:w-20">
+              <ServiceIcon name={service.icon} className="h-8 w-8 md:h-10 md:w-10" />
+            </span>
+            {service.title}
+          </span>
+        }
+        description={service.shortDesc}
+      >
+        <p className="mt-6 inline-flex items-center rounded-full border border-primary/30 bg-primary/5 px-5 py-2 text-base font-semibold text-primary">
+          {service.price}
+        </p>
+      </PageHeader>
 
-        <div className="grid gap-12 lg:grid-cols-3">
+      <div className="container mx-auto px-4 py-12 md:py-16">
+        <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <FadeIn>
-              <div className="mb-6 flex items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                  <ServiceIcon name={service.icon} className="h-8 w-8" />
-                </div>
-                <div>
-                  <h1 className="text-3xl font-bold md:text-4xl">{service.title}</h1>
-                  <p className="mt-1 text-lg text-primary font-medium">{service.price}</p>
-                </div>
-              </div>
+              <p className="whitespace-pre-line text-lg leading-relaxed text-foreground/85">{service.description}</p>
 
-              <p className="mb-8 text-lg text-muted-foreground">{service.shortDesc}</p>
-
-              <div className="prose prose-slate dark:prose-invert max-w-none">
-                <p className="leading-relaxed whitespace-pre-line">{service.description}</p>
-              </div>
-
-              <h2 className="mb-4 mt-10 text-2xl font-semibold">Преимущества</h2>
-              <ul className="space-y-3">
+              <h2 className="mb-6 mt-12 font-display text-2xl font-extrabold md:text-3xl">Преимущества</h2>
+              <ul className="grid gap-4 sm:grid-cols-2">
                 {service.benefits.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-3">
+                  <li
+                    key={benefit}
+                    className="flex items-start gap-3 rounded-2xl border border-border bg-card/60 p-5 dark:bg-[#071426]/60"
+                  >
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                    <span>{benefit}</span>
+                    <span className="leading-relaxed">{benefit}</span>
                   </li>
                 ))}
               </ul>
@@ -108,20 +110,18 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </div>
 
           <FadeIn delay={0.2}>
-            <Card className="sticky top-24">
-              <CardContent className="p-6">
-                <h3 className="mb-2 text-xl font-semibold">Оставить заявку</h3>
-                <p className="mb-4 text-sm text-muted-foreground">
-                  Стоимость: <strong>{service.price}</strong>
-                </p>
-                <ContactForm compact />
-                <Link
-                  href="/contacts"
-                  className="mt-4 flex h-10 w-full items-center justify-center rounded-lg border border-border text-sm font-medium transition-colors hover:bg-muted"
-                >
-                  Все контакты
-                </Link>
-              </CardContent>
+            <Card className="sticky top-28 p-7">
+              <h3 className="mb-1 text-xl font-semibold">Оставить заявку</h3>
+              <p className="mb-6 text-sm text-muted-foreground">
+                Стоимость: <strong className="text-foreground">{service.price}</strong>
+              </p>
+              <ContactForm compact />
+              <Link
+                href="/contacts"
+                className="mt-4 flex h-11 w-full items-center justify-center rounded-full border border-primary/30 text-sm font-semibold transition-colors hover:border-primary/60 hover:bg-primary/5"
+              >
+                Все контакты
+              </Link>
             </Card>
           </FadeIn>
         </div>

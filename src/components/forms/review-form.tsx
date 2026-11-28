@@ -119,7 +119,7 @@ export function ReviewForm({ compact = false }: ReviewFormProps) {
         Отзыв будет опубликован после проверки модератором.
       </p>
 
-      <Button type="submit" disabled={isSubmitting}>
+      <Button type="submit" variant="gradient" size="lg" disabled={isSubmitting}>
         {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Отправить отзыв"}
       </Button>
       {error && <p className="text-sm text-destructive">{error}</p>}

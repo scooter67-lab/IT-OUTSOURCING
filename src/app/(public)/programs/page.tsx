@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Download, ExternalLink } from "lucide-react";
-import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { PageHeader } from "@/components/layout/page-header";
 import { FadeIn } from "@/components/motion/fade-in";
 import { ServiceIcon } from "@/components/shared/service-icon";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { PROGRAM_CATEGORIES } from "@/lib/constants";
 import { getPrograms, getUsefulLinks } from "@/lib/data";
 import { buildMetadata, getSeoForPath } from "@/lib/seo";
@@ -29,48 +30,51 @@ export default async function ProgramsPage() {
   );
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <Breadcrumbs items={[{ label: "Программы" }]} />
+    <>
+      <PageHeader
+        breadcrumbs={[{ label: "Программы" }]}
+        title="Программы и утилиты"
+        description="Полезные программы для диагностики, удалённого подключения и обслуживания IT-инфраструктуры."
+      />
 
-      <FadeIn>
-        <h1 className="mb-4 text-4xl font-bold">Программы и утилиты</h1>
-        <p className="mb-12 max-w-3xl text-lg text-muted-foreground">
-          Полезные программы для диагностики, удалённого подключения и обслуживания IT-инфраструктуры.
-        </p>
-      </FadeIn>
-
-      {Object.entries(grouped).map(([category, items]) => (
-        <section key={category} className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold">
-            {PROGRAM_CATEGORIES[category as ProgramCategory]}
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((program) => (
-              <Card key={program.id}>
-                <CardContent className="p-6">
-                  <div className="mb-3 flex items-start justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <ServiceIcon name={program.icon} className="h-5 w-5" />
+      <div className="container mx-auto px-4 py-12 md:py-16">
+        {Object.entries(grouped).map(([category, items]) => (
+          <section key={category} className="mb-14">
+            <h2 className="mb-6 flex items-center gap-3 font-display text-2xl font-extrabold">
+              <span className="h-6 w-1 rounded-full bg-gradient-to-b from-[#00c8ff] to-[#087cff]" aria-hidden />
+              {PROGRAM_CATEGORIES[category as ProgramCategory]}
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((program) => (
+                <Card
+                  key={program.id}
+                  className="group flex flex-col p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
+                >
+                  <div className="mb-5 flex items-start justify-between">
+                    <div className="icon-tile h-12 w-12 transition-transform duration-300 group-hover:scale-110">
+                      <ServiceIcon name={program.icon} className="h-6 w-6" />
                     </div>
                     {program.version && (
-                      <Badge variant="secondary">v{program.version}</Badge>
+                      <Badge variant="outline" className="border-primary/30 text-primary">
+                        v{program.version}
+                      </Badge>
                     )}
                   </div>
-                  <h3 className="mb-2 font-semibold">{program.name}</h3>
-                  <p className="mb-4 text-sm text-muted-foreground line-clamp-3">
+                  <h3 className="mb-2 text-lg font-semibold">{program.name}</h3>
+                  <p className="mb-4 line-clamp-3 flex-1 text-[15px] leading-relaxed text-muted-foreground">
                     {program.description}
                   </p>
-                  <p className="mb-4 text-xs text-muted-foreground">
+                  <p className="mb-5 text-xs text-muted-foreground">
                     Обновлено: {formatDate(program.updatedAt)}
                   </p>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2 border-t border-border pt-5">
                     {program.downloadUrl && (
                       <a
                         href={program.downloadUrl}
                         {...(program.downloadUrl.startsWith("/uploads/")
                           ? { download: true }
                           : { target: "_blank", rel: "noopener noreferrer" })}
-                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground"
+                        className={buttonVariants({ variant: "gradient" })}
                       >
                         <Download className="h-4 w-4" /> Скачать
                       </a>
@@ -80,47 +84,51 @@ export default async function ProgramsPage() {
                         href={program.officialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border px-3 text-sm font-medium transition-colors hover:bg-muted"
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-primary/30 px-5 text-sm font-semibold transition-colors hover:border-primary/60 hover:bg-primary/5"
                       >
                         <ExternalLink className="h-4 w-4" /> Сайт
                       </a>
                     )}
                   </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-      ))}
+                </Card>
+              ))}
+            </div>
+          </section>
+        ))}
 
-      {usefulLinks.length > 0 && (
-        <section>
-          <FadeIn>
-            <h2 className="mb-6 text-2xl font-semibold">Полезные сервисы</h2>
-          </FadeIn>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {usefulLinks.map((link) => (
-              <a
-                key={link.id}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <ServiceIcon name={link.icon} className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-medium">{link.name}</p>
-                  {link.description && (
-                    <p className="text-xs text-muted-foreground">{link.description}</p>
-                  )}
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
+        {usefulLinks.length > 0 && (
+          <section>
+            <FadeIn>
+              <h2 className="mb-6 flex items-center gap-3 font-display text-2xl font-extrabold">
+                <span className="h-6 w-1 rounded-full bg-gradient-to-b from-[#00c8ff] to-[#087cff]" aria-hidden />
+                Полезные сервисы
+              </h2>
+            </FadeIn>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {usefulLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 dark:bg-[#071426]"
+                >
+                  <div className="icon-tile h-11 w-11">
+                    <ServiceIcon name={link.icon} className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold">{link.name}</p>
+                    {link.description && (
+                      <p className="text-sm text-muted-foreground">{link.description}</p>
+                    )}
+                  </div>
+                  <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </>
   );
 }

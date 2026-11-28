@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import type { Prisma } from "@prisma/client";
 import { DEFAULT_ABOUT_CONTENT } from "@/lib/default-data";
 import { ensureDefaultAboutContent } from "@/lib/ensure-defaults";
@@ -41,6 +42,7 @@ export async function POST(request: Request) {
       create: { pageKey: data.pageKey, content },
       update: { content },
     });
+    revalidatePath("/", "layout");
     return NextResponse.json(page);
   } catch {
     return NextResponse.json({ error: "Invalid data" }, { status: 400 });

@@ -73,7 +73,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         </div>
         <div>
           <Label htmlFor="phone">Телефон *</Label>
-          <Input id="phone" {...register("phone")} placeholder="+7 (700) 494-41-23" />
+          <Input id="phone" {...register("phone")} placeholder="+7 (701) 027-52-86" />
           {errors.phone && <p className="mt-1 text-xs text-destructive">{errors.phone.message}</p>}
         </div>
       </div>

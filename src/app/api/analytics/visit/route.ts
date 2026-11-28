@@ -9,7 +9,7 @@ export async function POST(request: Request) {
 
   try {
     const { path } = await request.json();
-    if (!path || typeof path !== "string") {
+    if (!path || typeof path !== "string" || path.length > 500) {
       return NextResponse.json({ error: "Invalid path" }, { status: 400 });
     }
     await trackVisit(path, request.headers, ip);

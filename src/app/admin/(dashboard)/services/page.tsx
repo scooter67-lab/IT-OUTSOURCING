@@ -21,6 +21,7 @@ interface Service {
   description: string;
   benefits: string[];
   price: string;
+  hidePrice: boolean;
   icon: string;
   order: number;
   isActive: boolean;
@@ -33,6 +34,7 @@ const empty: Omit<Service, "id"> = {
   description: "",
   benefits: [],
   price: "По запросу",
+  hidePrice: true,
   icon: "server",
   order: 0,
   isActive: true,
@@ -125,7 +127,11 @@ export default function AdminServicesPage() {
         data={services}
         columns={[
           { key: "title", label: "Название" },
-          { key: "price", label: "Стоимость" },
+          { key: "price", label: "Стоимость", render: (s) => (
+            <span className={s.hidePrice ? "text-muted-foreground" : undefined}>
+              {s.price}{s.hidePrice && " (не публикуется)"}
+            </span>
+          )},
           { key: "isActive", label: "Статус", render: (s) => (
             <Badge variant={s.isActive ? "success" : "secondary"}>
               {s.isActive ? "Активна" : "Скрыта"}
@@ -148,6 +154,10 @@ export default function AdminServicesPage() {
             <div><Label>Описание</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={4} /></div>
             <div><Label>Преимущества (по одному на строку)</Label><Textarea value={benefitsText} onChange={(e) => setBenefitsText(e.target.value)} rows={4} /></div>
             <div><Label>Стоимость</Label><Input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} /></div>
+            <div className="flex items-center gap-2">
+              <input type="checkbox" checked={form.hidePrice} onChange={(e) => setForm({ ...form, hidePrice: e.target.checked })} id="hidePrice" />
+              <Label htmlFor="hidePrice">Не публиковать цену (на сайте будет «Цена по запросу»)</Label>
+            </div>
             <div><Label>Иконка</Label><Input value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} /></div>
             <div className="flex gap-4">
               <div><Label>Порядок</Label><Input type="number" value={form.order} onChange={(e) => setForm({ ...form, order: +e.target.value })} /></div>

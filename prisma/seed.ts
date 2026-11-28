@@ -156,18 +156,18 @@ async function main() {
     create: {
       id: "default",
       companyName: "ITSupport24",
-      phone: "+7 (700) 494-41-23",
+      phone: "+7 (701) 027-52-86",
       email: "info@itsupport24.kz",
       address: "г. Алматы, мкр. Коктем-1, д. 15",
-      whatsapp: "+77004944123",
+      whatsapp: "+77010275286",
       telegram: "@itsupport24",
       workSchedule: "Пн-Пт: 9:00 - 18:00, Сб-Вс: по договорённости",
       mapLatitude: 43.2294452,
       mapLongitude: 76.9252649,
     },
     update: {
-      phone: "+7 (700) 494-41-23",
-      whatsapp: "+77004944123",
+      phone: "+7 (701) 027-52-86",
+      whatsapp: "+77010275286",
     },
   });
 

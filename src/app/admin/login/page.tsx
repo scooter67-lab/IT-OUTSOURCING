@@ -26,8 +26,8 @@ export default function AdminLoginPage() {
   } = useForm<FormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: "admin@itsupport24.kz",
-      password: "admin123",
+      email: "",
+      password: "",
     },
   });
 
@@ -50,26 +50,37 @@ export default function AdminLoginPage() {
       return;
     }
 
-    setError("Не удалось войти. Проверьте, что запущены БД (npx prisma dev -d) и dev-сервер.");
+    setError("Не удалось войти. Попробуйте позже.");
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/30 p-4">
+    <div className="flex flex-1 items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardContent className="p-8">
-          <div className="mb-6 flex flex-col items-center">
-            <Logo href={null} size="xl" className="mb-2" />
+          <div className="mb-8 flex flex-col items-center">
+            <Logo href={null} size="xl" className="mb-4" />
             <h1 className="text-2xl font-bold">Вход в админ-панель</h1>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+            <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" {...register("email")} />
+              <Input
+                id="email"
+                type="email"
+                autoComplete="username"
+                placeholder="you@itsupport24.kz"
+                {...register("email")}
+              />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="password">Пароль</Label>
-              <Input id="password" type="password" {...register("password")} />
+              <Input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                {...register("password")}
+              />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
             <Button type="submit" className="w-full" disabled={isSubmitting}>

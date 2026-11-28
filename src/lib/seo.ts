@@ -45,10 +45,11 @@ export async function getSeoForPath(path: string): Promise<SeoData> {
 export function buildMetadata(seo: SeoData, path = "/"): Metadata {
   const baseUrl = getBaseUrl();
   const canonical = seo.canonicalUrl ?? `${baseUrl}${path}`;
-  const ogImage = seo.ogImage ?? `${baseUrl}/og-default.jpg`;
+  const ogImage = seo.ogImage ?? `${baseUrl}/og-default.png`;
 
   return {
-    title: seo.title,
+    // бренд уже в заголовке — не добавляем «| ITSupport24» из шаблона ещё раз
+    title: seo.title.includes("ITSupport24") ? { absolute: seo.title } : seo.title,
     description: seo.description,
     keywords: seo.keywords ?? undefined,
     alternates: { canonical },
@@ -104,7 +105,6 @@ export function serviceSchema(service: {
   title: string;
   description: string;
   slug: string;
-  price: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -115,11 +115,6 @@ export function serviceSchema(service: {
     provider: {
       "@type": "Organization",
       name: "ITSupport24",
-    },
-    offers: {
-      "@type": "Offer",
-      price: service.price,
-      priceCurrency: "KZT",
     },
   };
 }

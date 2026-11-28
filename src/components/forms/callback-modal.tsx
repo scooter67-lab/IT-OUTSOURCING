@@ -84,7 +84,7 @@ export function CallbackModal({
             </div>
             <div>
               <Label htmlFor="cb-phone">Телефон *</Label>
-              <Input id="cb-phone" {...register("phone")} placeholder="+7 (700) 494-41-23" />
+              <Input id="cb-phone" {...register("phone")} placeholder="+7 (701) 027-52-86" />
               {errors.phone && <p className="mt-1 text-xs text-destructive">{errors.phone.message}</p>}
             </div>
             <div>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/api-auth";
 import { z } from "zod";
@@ -36,6 +37,7 @@ export async function PUT(request: Request) {
       create: { id: "default", ...data },
       update: data,
     });
+    revalidatePath("/", "layout");
     return NextResponse.json(settings);
   } catch {
     return NextResponse.json({ error: "Invalid data" }, { status: 400 });

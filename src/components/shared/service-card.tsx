@@ -9,9 +9,10 @@ interface ServiceCardProps {
   shortDesc: string;
   icon: string;
   price?: string;
+  hidePrice?: boolean;
 }
 
-export function ServiceCard({ slug, title, shortDesc, icon, price }: ServiceCardProps) {
+export function ServiceCard({ slug, title, shortDesc, icon, price, hidePrice }: ServiceCardProps) {
   return (
     <Link href={`/services/${slug}`} className="group block h-full">
       <Card className="relative flex h-full flex-col overflow-hidden p-7 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-primary/40 group-hover:shadow-[0_18px_40px_-18px_rgba(0,170,255,0.45)]">
@@ -25,7 +26,11 @@ export function ServiceCard({ slug, title, shortDesc, icon, price }: ServiceCard
         <h3 className="mb-2 text-lg font-semibold">{title}</h3>
         <p className="flex-1 text-[15px] leading-relaxed text-muted-foreground">{shortDesc}</p>
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
-          {price ? <span className="text-sm font-semibold text-foreground">{price}</span> : <span />}
+          {hidePrice === false && price ? (
+            <span className="text-sm font-semibold text-foreground">{price}</span>
+          ) : (
+            <span className="text-sm text-muted-foreground">Цена по запросу</span>
+          )}
           <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
             Подробнее
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

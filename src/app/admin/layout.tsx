@@ -4,5 +4,9 @@ export const metadata = {
 };
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <div className="dark flex min-h-screen flex-1 flex-col bg-background text-foreground [color-scheme:dark]">
+      {children}
+    </div>
+  );
 }

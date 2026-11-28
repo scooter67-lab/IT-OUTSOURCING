@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { DEFAULT_PROGRAMS } from "@/lib/default-data";
 import { ensureDefaultPrograms } from "@/lib/ensure-defaults";
 import { prisma } from "@/lib/prisma";
@@ -26,6 +27,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const data = programSchema.parse(body);
     const program = await prisma.program.create({ data });
+    revalidatePath("/", "layout");
     return NextResponse.json(program, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Invalid data" }, { status: 400 });

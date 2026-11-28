@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/api-auth";
 import { seoSchema } from "@/lib/validations";
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
       create: data,
       update: data,
     });
+    revalidatePath("/", "layout");
     return NextResponse.json(seo);
   } catch {
     return NextResponse.json({ error: "Invalid data" }, { status: 400 });

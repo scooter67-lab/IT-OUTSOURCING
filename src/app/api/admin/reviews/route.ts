@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/api-auth";
 import { reviewSchema } from "@/lib/validations";
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const data = reviewSchema.parse(body);
     const review = await prisma.review.create({ data });
+    revalidatePath("/", "layout");
     return NextResponse.json(review, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Invalid data" }, { status: 400 });

@@ -58,6 +58,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) notFound();
+  const showPrice = !service.hidePrice && !!service.price;
 
   return (
     <>
@@ -84,7 +85,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         description={service.shortDesc}
       >
         <p className="mt-6 inline-flex items-center rounded-full border border-primary/30 bg-primary/5 px-5 py-2 text-base font-semibold text-primary">
-          {service.price}
+          {showPrice ? service.price : "Стоимость рассчитываем индивидуально"}
         </p>
       </PageHeader>
 
@@ -111,10 +112,21 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
           <FadeIn delay={0.2}>
             <Card className="sticky top-28 p-7">
-              <h3 className="mb-1 text-xl font-semibold">Оставить заявку</h3>
-              <p className="mb-6 text-sm text-muted-foreground">
-                Стоимость: <strong className="text-foreground">{service.price}</strong>
-              </p>
+              {showPrice ? (
+                <>
+                  <h3 className="mb-1 text-xl font-semibold">Оставить заявку</h3>
+                  <p className="mb-6 text-sm text-muted-foreground">
+                    Стоимость: <strong className="text-foreground">{service.price}</strong>
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h3 className="mb-1 text-xl font-semibold">Узнать стоимость</h3>
+                  <p className="mb-6 text-sm text-muted-foreground">
+                    Оставьте заявку — уточним задачу и назовём точную цену.
+                  </p>
+                </>
+              )}
               <ContactForm compact />
               <Link
                 href="/contacts"

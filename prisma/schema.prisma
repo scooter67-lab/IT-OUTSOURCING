@@ -29,6 +29,7 @@ model Service {
   description String   @db.Text
   benefits    String[]
   price       String   @default("По запросу")
+  hidePrice   Boolean  @default(true)
   icon        String   @default("server")
   order       Int      @default(0)
   isActive    Boolean  @default(true)
@@ -152,7 +153,7 @@ model SeoMeta {
 model SiteSettings {
   id             String   @id @default("default")
   companyName    String   @default("ITSupport24")
-  phone          String   @default("+7 (700) 494-41-23")
+  phone          String   @default("+7 (701) 027-52-86")
   email          String   @default("info@itsupport24.kz")
   address        String   @default("г. Алматы")
   whatsapp       String?

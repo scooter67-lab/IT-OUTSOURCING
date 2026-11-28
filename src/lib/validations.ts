@@ -1,17 +1,17 @@
 import { z } from "zod";
 
 export const contactFormSchema = z.object({
-  name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
-  phone: z.string().min(10, "Укажите корректный телефон"),
-  email: z.string().email("Укажите корректный email").optional().or(z.literal("")),
-  message: z.string().min(10, "Сообщение должно содержать минимум 10 символов"),
+  name: z.string().min(2, "Имя должно содержать минимум 2 символа").max(100),
+  phone: z.string().min(10, "Укажите корректный телефон").max(30),
+  email: z.string().email("Укажите корректный email").max(254).optional().or(z.literal("")),
+  message: z.string().min(10, "Сообщение должно содержать минимум 10 символов").max(5000),
   honeypot: z.string().max(0).optional(),
 });
 
 export const callbackFormSchema = z.object({
-  name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
-  phone: z.string().min(10, "Укажите корректный телефон"),
-  comment: z.string().optional(),
+  name: z.string().min(2, "Имя должно содержать минимум 2 символа").max(100),
+  phone: z.string().min(10, "Укажите корректный телефон").max(30),
+  comment: z.string().max(1000).optional(),
   honeypot: z.string().max(0).optional(),
 });
 
@@ -24,9 +24,9 @@ export const consultationFormSchema = z.object({
 });
 
 export const publicReviewFormSchema = z.object({
-  clientName: z.string().min(2, "Имя должно содержать минимум 2 символа"),
-  company: z.string().optional(),
-  text: z.string().min(20, "Отзыв должен содержать минимум 20 символов"),
+  clientName: z.string().min(2, "Имя должно содержать минимум 2 символа").max(100),
+  company: z.string().max(200).optional(),
+  text: z.string().min(20, "Отзыв должен содержать минимум 20 символов").max(5000),
   rating: z.number().int().min(1, "Выберите оценку").max(5),
   honeypot: z.string().max(0).optional(),
 });
@@ -38,6 +38,7 @@ export const serviceSchema = z.object({
   description: z.string().min(20),
   benefits: z.array(z.string()).min(1),
   price: z.string().default("По запросу"),
+  hidePrice: z.boolean().default(true),
   icon: z.string().default("server"),
   order: z.number().int().default(0),
   isActive: z.boolean().default(true),
@@ -46,7 +47,7 @@ export const serviceSchema = z.object({
 export const programSchema = z.object({
   name: z.string().min(2),
   description: z.string().min(10),
-  version: z.string().optional(),
+  version: z.string().nullable().optional(),
   category: z.enum([
     "REMOTE_ACCESS",
     "DIAGNOSTICS",
@@ -69,17 +70,17 @@ export const programSchema = z.object({
     )
     .optional()
     .or(z.literal("")),
-  officialUrl: z.string().url().optional().or(z.literal("")),
+  officialUrl: z.string().url().nullable().optional().or(z.literal("")),
   order: z.number().int().default(0),
   isActive: z.boolean().default(true),
 });
 
 export const reviewSchema = z.object({
   clientName: z.string().min(2),
-  company: z.string().optional(),
+  company: z.string().nullable().optional(),
   text: z.string().min(20),
   rating: z.number().int().min(1).max(5),
-  photoUrl: z.string().optional(),
+  photoUrl: z.string().nullable().optional(),
   status: z.enum(["PENDING", "APPROVED", "REJECTED"]).default("PENDING"),
 });
 
@@ -87,11 +88,11 @@ export const seoSchema = z.object({
   path: z.string().min(1),
   title: z.string().min(10),
   description: z.string().min(30),
-  keywords: z.string().optional(),
-  ogTitle: z.string().optional(),
-  ogDescription: z.string().optional(),
-  ogImage: z.string().optional(),
-  canonicalUrl: z.string().optional(),
+  keywords: z.string().nullable().optional(),
+  ogTitle: z.string().nullable().optional(),
+  ogDescription: z.string().nullable().optional(),
+  ogImage: z.string().nullable().optional(),
+  canonicalUrl: z.string().nullable().optional(),
   noIndex: z.boolean().default(false),
 });
 

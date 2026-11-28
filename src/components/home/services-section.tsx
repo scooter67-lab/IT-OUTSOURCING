@@ -10,6 +10,7 @@ interface Service {
   shortDesc: string;
   icon: string;
   price: string;
+  hidePrice: boolean;
 }
 
 export function ServicesSection({ services }: { services: Service[] }) {

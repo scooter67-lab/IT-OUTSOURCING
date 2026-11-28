@@ -12,7 +12,7 @@ export function isTeamUploadUrl(url: string | null | undefined): url is string {
 export async function deleteTeamPhoto(url: string) {
   if (!isTeamUploadUrl(url)) return;
 
-  const filePath = path.join(process.cwd(), "public", url.slice(1));
+  const filePath = path.join(UPLOAD_DIR, path.basename(url));
   try {
     await unlink(filePath);
   } catch {

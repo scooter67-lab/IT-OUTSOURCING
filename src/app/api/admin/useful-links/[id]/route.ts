@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/api-auth";
 import { z } from "zod";
@@ -25,6 +26,7 @@ export async function PUT(request: Request, { params }: RouteParams) {
     const body = await request.json();
     const data = linkSchema.parse(body);
     const link = await prisma.usefulLink.update({ where: { id }, data });
+    revalidatePath("/", "layout");
     return NextResponse.json(link);
   } catch {
     return NextResponse.json({ error: "Invalid data" }, { status: 400 });
@@ -37,5 +39,6 @@ export async function DELETE(_request: Request, { params }: RouteParams) {
 
   const { id } = await params;
   await prisma.usefulLink.delete({ where: { id } });
+  revalidatePath("/", "layout");
   return NextResponse.json({ success: true });
 }

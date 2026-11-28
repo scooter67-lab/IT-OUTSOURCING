@@ -22,11 +22,11 @@ export function CtaSection() {
           <div className="relative grid items-center gap-12 lg:grid-cols-2">
             <FadeIn>
               <h2 className="mb-5 font-display text-[1.6rem] font-extrabold leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-[2.75rem]">
-                Готовы оптимизировать <span className="text-gradient">IT-инфраструктуру?</span>
+                Нужна надёжная <span className="text-gradient">IT-помощь?</span>
               </h2>
               <p className="mb-10 text-lg leading-relaxed text-[#a6b4c8]">
-                Оставьте заявку — мы проведём бесплатную консультацию и подберём оптимальный
-                пакет обслуживания для вашей компании.
+                Оставьте заявку — бесплатно проконсультируем и предложим решение: пакет
+                обслуживания для компании или разовую помощь дома.
               </p>
               <Button variant="glass" size="xl" className="w-full whitespace-normal px-5 sm:w-auto sm:px-8" onClick={openCallback}>
                 <Phone className="h-5 w-5 text-cyan-400" />

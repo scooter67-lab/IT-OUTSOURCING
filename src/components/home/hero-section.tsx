@@ -12,15 +12,15 @@ interface HeroSectionProps {
   subtitle?: string;
 }
 
-const DEFAULT_TITLE = "Надёжный IT-аутсорсинг для вашего бизнеса";
+const DEFAULT_TITLE = "Надёжная IT-поддержка для бизнеса и дома";
 const DEFAULT_SUBTITLE =
-  "Обслуживание компьютеров, серверов и сетей. Более 10 лет опыта. Круглосуточный мониторинг и быстрое реагирование на инциденты.";
+  "Обслуживаем компьютеры, серверы и сети компаний, а также помогаем частным клиентам с ноутбуками, домашним Wi-Fi и видеонаблюдением. Удалённо или с выездом — быстро, аккуратно и с гарантией.";
 
 const FEATURES = [
   { icon: Clock, title: "24/7", text: "Круглосуточный мониторинг" },
-  { icon: ShieldCheck, text: "Гарантия на услуги" },
+  { icon: ShieldCheck, text: "Гарантия на работы" },
   { icon: Zap, text: "Быстрое реагирование" },
-  { icon: Handshake, text: "Индивидуальный подход" },
+  { icon: Handshake, text: "Для компаний и частных лиц" },
 ];
 
 /** Splits the title into lines and highlights the "IT-…" word, as in the reference design. */
@@ -61,7 +61,7 @@ export function HeroSection({ title, subtitle }: HeroSectionProps) {
         >
           <span className="mb-7 inline-flex max-w-full items-center gap-3 rounded-full border border-sky-400/30 bg-[#06142e]/70 px-5 py-2.5 text-sm text-white/90 shadow-[0_0_24px_rgba(14,165,233,0.12)] backdrop-blur-sm md:text-base">
             <ShieldCheck className="h-5 w-5 text-cyan-400" />
-            ITSupport24 — ваш IT-отдел на аутсорсе
+            ITSupport24 — IT-помощь для бизнеса и частных клиентов
           </span>
 
           <h1 className="mb-7 font-display text-[clamp(2rem,4.4vw,4.75rem)] min-[400px]:text-[clamp(2.4rem,4.4vw,4.75rem)] font-extrabold leading-[1.08] tracking-tight">

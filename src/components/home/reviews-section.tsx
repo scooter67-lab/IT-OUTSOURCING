@@ -27,7 +27,7 @@ export function ReviewsSection({ reviews }: { reviews: Review[] }) {
                 Отзывы <span className="text-gradient">клиентов</span>
               </>
             }
-            description="Нам доверяют компании из разных отраслей"
+            description="Нам доверяют компании из разных отраслей и частные клиенты"
           />
         </FadeIn>
 

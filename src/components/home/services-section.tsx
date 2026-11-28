@@ -25,7 +25,7 @@ export function ServicesSection({ services }: { services: Service[] }) {
                 Наши <span className="text-gradient">услуги</span>
               </>
             }
-            description="Комплексное IT-обслуживание для организаций любого масштаба"
+            description="Комплексное IT-обслуживание компаний любого масштаба и оперативная помощь частным клиентам"
           />
         </FadeIn>
 

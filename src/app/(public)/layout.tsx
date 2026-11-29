@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { ThemeProvider } from "@wrksz/themes/next";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -15,6 +16,7 @@ export default async function PublicLayout({
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <GoogleAnalytics gaId="G-BBDY5S9TV5" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }}

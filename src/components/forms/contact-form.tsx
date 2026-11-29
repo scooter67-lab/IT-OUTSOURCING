@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { contactFormSchema } from "@/lib/validations";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,6 +35,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     });
 
     if (res.ok) {
+      sendGAEvent("event", "generate_lead", { form: "contact" });
       setSuccess(true);
       reset();
       return;

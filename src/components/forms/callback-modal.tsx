@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { callbackFormSchema } from "@/lib/validations";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -41,6 +42,7 @@ export function CallbackModal({
     });
 
     if (res.ok) {
+      sendGAEvent("event", "generate_lead", { form: "callback" });
       setSuccess(true);
       reset();
       setTimeout(() => {

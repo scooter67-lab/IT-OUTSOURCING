@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   },
   description:
     "Профессиональный IT-аутсорсинг для бизнеса. Обслуживание компьютеров, серверов, сетей.",
+  verification: {
+    google: "EVvFzPX6Wh1tKSABtbzKdBuQfapENt8IkUpJ8owjJlk",
+  },
 };
 
 export default function RootLayout({

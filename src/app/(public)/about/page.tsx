@@ -20,6 +20,8 @@ const defaultValues = [
   { icon: Users, title: "Команда", description: "Профессионалы с многолетним опытом" },
 ];
 
+const SHOW_TEAM = false;
+
 export default async function AboutPage() {
   const content = await getAboutContent();
   const team = [...content.team].sort((a, b) => a.order - b.order);
@@ -97,6 +99,8 @@ export default async function AboutPage() {
           </div>
         </FadeIn>
 
+        {/* Блок «Наша команда» временно скрыт. Чтобы вернуть — SHOW_TEAM = true */}
+        {SHOW_TEAM && (
         <section>
           <FadeIn className="mb-10">
             <SectionHeading
@@ -131,6 +135,7 @@ export default async function AboutPage() {
             ))}
           </StaggerContainer>
         </section>
+        )}
       </div>
     </>
   );

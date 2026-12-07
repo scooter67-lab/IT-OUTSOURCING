@@ -21,10 +21,30 @@ export const REVIEW_STATUS_LABELS = {
   REJECTED: "Отклонен",
 } as const;
 
+export const BUYBACK_DEVICE_TYPES = [
+  "Ноутбук",
+  "Системный блок / ПК",
+  "Моноблок",
+  "Монитор",
+  "Сервер / СХД",
+  "Сетевое оборудование",
+  "Принтер / МФУ",
+  "Комплектующие",
+  "Другое",
+] as const;
+
+export const BUYBACK_CONDITIONS = [
+  "Отличное — как новое",
+  "Хорошее — следы использования",
+  "Удовлетворительное — есть дефекты",
+  "Неисправное / на запчасти",
+] as const;
+
 export const NAV_LINKS = [
   { href: "/", label: "Главная" },
   { href: "/about", label: "О компании" },
   { href: "/services", label: "Услуги" },
+  { href: "/buyback", label: "Выкуп техники" },
   { href: "/programs", label: "Программы" },
   { href: "/reviews", label: "Отзывы" },
   { href: "/contacts", label: "Контакты" },

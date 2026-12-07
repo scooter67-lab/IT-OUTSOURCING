@@ -1,4 +1,16 @@
 import { z } from "zod";
+import { BUYBACK_CONDITIONS, BUYBACK_DEVICE_TYPES } from "@/lib/constants";
+
+export const buybackFormSchema = z.object({
+  name: z.string().min(2, "Имя должно содержать минимум 2 символа").max(100),
+  phone: z.string().min(10, "Укажите корректный телефон").max(30),
+  deviceType: z.enum(BUYBACK_DEVICE_TYPES, "Выберите тип техники"),
+  model: z.string().min(2, "Укажите производителя и модель").max(200),
+  condition: z.enum(BUYBACK_CONDITIONS, "Выберите состояние"),
+  quantity: z.number("Укажите количество").int("Целое число").min(1, "Минимум 1").max(10000),
+  description: z.string().max(3000).optional(),
+  honeypot: z.string().max(0).optional(),
+});
 
 export const contactFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа").max(100),

@@ -21,7 +21,7 @@ function isActive(pathname: string, href: string) {
 }
 
 const navLinkClass =
-  "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-medium text-white/90 transition-colors hover:text-white 2xl:px-4";
+  "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium text-white/90 transition-colors hover:text-white 2xl:px-4";
 const navLinkActiveClass =
   "bg-gradient-to-b from-[#0b4fb3] to-[#083a8a] text-white shadow-[0_0_18px_rgba(14,165,233,0.35)] ring-1 ring-sky-400/30";
 

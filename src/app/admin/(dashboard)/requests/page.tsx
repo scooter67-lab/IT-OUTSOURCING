@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/utils";
 
 interface Request {
   id: string;
-  type: "CONTACT" | "CALLBACK" | "CONSULTATION";
+  type: "CONTACT" | "CALLBACK" | "CONSULTATION" | "BUYBACK";
   name: string;
   phone: string | null;
   email: string | null;
@@ -24,11 +24,13 @@ const TYPE_LABELS = {
   CONTACT: "Обратная связь",
   CALLBACK: "Обратный звонок",
   CONSULTATION: "Консультация",
+  BUYBACK: "Выкуп техники",
 };
 
 export default function AdminRequestsPage() {
   const [requests, setRequests] = useState<Request[]>([]);
   const [statusFilter, setStatusFilter] = useState("");
+  const [typeFilter, setTypeFilter] = useState("");
   const [search, setSearch] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -37,6 +39,7 @@ export default function AdminRequestsPage() {
     let cancelled = false;
     const params = new URLSearchParams();
     if (statusFilter) params.set("status", statusFilter);
+    if (typeFilter) params.set("type", typeFilter);
     if (search) params.set("search", search);
 
     fetchJson<Request[]>(`/api/admin/requests?${params}`)
@@ -56,7 +59,7 @@ export default function AdminRequestsPage() {
     return () => {
       cancelled = true;
     };
-  }, [statusFilter, search, reloadKey]);
+  }, [statusFilter, typeFilter, search, reloadKey]);
 
   const updateStatus = async (id: string, status: Request["status"]) => {
     try {
@@ -87,6 +90,10 @@ export default function AdminRequestsPage() {
           <option value="">Все статусы</option>
           {Object.entries(REQUEST_STATUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
+        <select className="h-10 rounded-lg border border-input bg-card px-3 text-sm" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
+          <option value="">Все типы</option>
+          {Object.entries(TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
         <button type="button" onClick={() => setReloadKey((key) => key + 1)} className="rounded-lg bg-primary px-4 py-2 text-sm text-primary-foreground">Найти</button>
       </div>
 
@@ -106,7 +113,7 @@ export default function AdminRequestsPage() {
             {req.phone && <p className="text-sm">Тел: {req.phone}</p>}
             {req.email && <p className="text-sm">Email: {req.email}</p>}
             {(req.message || req.comment) && (
-              <p className="mt-2 text-sm text-muted-foreground">{req.message || req.comment}</p>
+              <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{req.message || req.comment}</p>
             )}
             <div className="mt-3 flex gap-2">
               {(["NEW", "IN_PROGRESS", "COMPLETED"] as const).map((s) => (

@@ -112,6 +112,7 @@ enum RequestType {
   CONTACT
   CALLBACK
   CONSULTATION
+  BUYBACK
 }
 
 enum RequestStatus {

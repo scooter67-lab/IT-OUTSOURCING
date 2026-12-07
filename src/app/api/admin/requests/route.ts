@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   const requests = await prisma.request.findMany({
     where: {
       ...(status ? { status: status as "NEW" | "IN_PROGRESS" | "COMPLETED" } : {}),
-      ...(type ? { type: type as "CONTACT" | "CALLBACK" | "CONSULTATION" } : {}),
+      ...(type ? { type: type as "CONTACT" | "CALLBACK" | "CONSULTATION" | "BUYBACK" } : {}),
       ...(search
         ? {
             OR: [

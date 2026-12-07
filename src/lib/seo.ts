@@ -21,10 +21,11 @@ const defaults: SeoData = {
   keywords: "IT-аутсорсинг, обслуживание компьютеров, IT поддержка",
 };
 
-export async function getSeoForPath(path: string): Promise<SeoData> {
+export async function getSeoForPath(path: string, fallback?: Partial<SeoData>): Promise<SeoData> {
+  const base = { ...defaults, ...fallback, canonicalUrl: `${getBaseUrl()}${path}` };
   try {
     const seo = await prisma.seoMeta.findUnique({ where: { path } });
-    if (!seo) return { ...defaults, canonicalUrl: `${getBaseUrl()}${path}` };
+    if (!seo) return base;
 
     return {
       title: seo.title,
@@ -38,7 +39,7 @@ export async function getSeoForPath(path: string): Promise<SeoData> {
       schemaJson: seo.schemaJson,
     };
   } catch {
-    return { ...defaults, canonicalUrl: `${getBaseUrl()}${path}` };
+    return base;
   }
 }
 

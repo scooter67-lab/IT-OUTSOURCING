@@ -12,10 +12,7 @@ export function validateEnv() {
     throw new Error("AUTH_SECRET must not use a default dev value in production");
   }
 
-  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
-    throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be set in production");
-  }
-
+  // ADMIN_PASSWORD нужен только для seed; на проде его лучше не держать в .env
   if (process.env.ADMIN_PASSWORD === "admin123") {
     throw new Error("ADMIN_PASSWORD must not use the default value in production");
   }

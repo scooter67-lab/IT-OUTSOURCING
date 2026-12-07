@@ -1,6 +1,12 @@
+import { redirect } from "next/navigation";
 import { AdminSidebar } from "@/components/admin/sidebar";
+import { auth } from "@/lib/auth";
 
-export default function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
+  // Вторая линия защиты помимо proxy.ts: проверяем сессию на сервере
+  const session = await auth();
+  if (!session?.user) redirect("/admin/login");
+
   return (
     <div className="flex min-h-screen">
       <AdminSidebar />

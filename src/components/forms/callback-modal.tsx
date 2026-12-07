@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { ConsentNote } from "@/components/forms/consent-note";
 import type { z } from "zod";
 
 type FormData = z.infer<typeof callbackFormSchema>;
@@ -96,6 +97,7 @@ export function CallbackModal({
             <Button type="submit" variant="gradient" size="lg" className="w-full" disabled={isSubmitting}>
               {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Отправить"}
             </Button>
+            <ConsentNote />
             {error && <p className="text-sm text-destructive">{error}</p>}
           </form>
         )}

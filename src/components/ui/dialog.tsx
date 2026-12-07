@@ -22,6 +22,15 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
     };
   }, [open]);
 
+  React.useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onOpenChange(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, onOpenChange]);
+
   if (!open) return null;
 
   return (
@@ -30,7 +39,9 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
         className="fixed inset-0 bg-black/60 backdrop-blur-sm"
         onClick={() => onOpenChange(false)}
       />
-      <div className="relative z-50 w-full max-w-lg">{children}</div>
+      <div role="dialog" aria-modal="true" className="relative z-50 w-full max-w-lg">
+        {children}
+      </div>
     </div>
   );
 }
@@ -53,10 +64,12 @@ export function DialogContent({
     >
       {onClose && (
         <button
+          type="button"
           onClick={onClose}
+          aria-label="Закрыть окно"
           className="absolute right-4 top-4 rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
         >
-          <X className="h-5 w-5" />
+          <X className="h-5 w-5" aria-hidden />
         </button>
       )}
       {children}

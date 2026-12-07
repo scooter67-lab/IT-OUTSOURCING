@@ -21,10 +21,12 @@ export function StarRatingInput({ value, onChange, error }: StarRatingInputProps
               type="button"
               role="radio"
               aria-checked={value === rating}
+              aria-label={`${rating} из 5`}
               onClick={() => onChange(rating)}
               className="rounded p-0.5 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Star
+                aria-hidden
                 className={cn(
                   "h-7 w-7",
                   rating <= value

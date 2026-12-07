@@ -15,10 +15,10 @@ export interface SeoData {
 }
 
 const defaults: SeoData = {
-  title: "ITSupport24 — IT-аутсорсинг и обслуживание компьютеров",
+  title: "IT-аутсорсинг и обслуживание компьютеров в Алматы | ITSupport24",
   description:
-    "Профессиональный IT-аутсорсинг для бизнеса. Обслуживание компьютеров, серверов, сетей. Более 10 лет опыта. Круглосуточный мониторинг.",
-  keywords: "IT-аутсорсинг, обслуживание компьютеров, IT поддержка",
+    "IT-аутсорсинг для бизнеса и компьютерная помощь для дома в Алматы: обслуживание ПК, серверов и сетей, выезд специалиста, договор и гарантия. Более 10 лет опыта.",
+  keywords: "IT-аутсорсинг Алматы, обслуживание компьютеров Алматы, IT поддержка Алматы",
 };
 
 export async function getSeoForPath(path: string, fallback?: Partial<SeoData>): Promise<SeoData> {
@@ -73,19 +73,65 @@ export function buildMetadata(seo: SeoData, path = "/"): Metadata {
   };
 }
 
-export function organizationSchema() {
+interface BusinessSettings {
+  companyName: string;
+  phone: string;
+  email: string;
+  address: string;
+  workSchedule: string;
+  mapLatitude: number | null;
+  mapLongitude: number | null;
+}
+
+/** «Пн-Пт: 9:00 - 18:00» → schema.org openingHoursSpecification (если формат распознан). */
+function parseWorkSchedule(schedule: string) {
+  const days: Record<string, string> = {
+    Пн: "Monday", Вт: "Tuesday", Ср: "Wednesday", Чт: "Thursday", Пт: "Friday", Сб: "Saturday", Вс: "Sunday",
+  };
+  const order = Object.keys(days);
+  const m = schedule.match(/(Пн|Вт|Ср|Чт|Пт|Сб|Вс)\s*[-–]\s*(Пн|Вт|Ср|Чт|Пт|Сб|Вс)\s*:?\s*(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/);
+  if (!m) return undefined;
+  const from = order.indexOf(m[1]);
+  const to = order.indexOf(m[2]);
+  if (from > to) return undefined;
+  const pad = (t: string) => t.padStart(5, "0");
+  return [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: order.slice(from, to + 1).map((d) => days[d]),
+      opens: pad(m[3]),
+      closes: pad(m[4]),
+    },
+  ];
+}
+
+export function localBusinessSchema(settings: BusinessSettings) {
+  const baseUrl = getBaseUrl();
+  const street = settings.address.replace(/^\s*г\.?\s*Алматы,?\s*/i, "").trim();
+
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "ITSupport24",
-    url: getBaseUrl(),
-    logo: `${getBaseUrl()}/logo.png`,
+    "@type": "LocalBusiness",
+    "@id": `${baseUrl}/#business`,
+    name: settings.companyName,
+    url: baseUrl,
+    logo: `${baseUrl}/logo.png`,
+    image: `${baseUrl}/og-default.png`,
     description: defaults.description,
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer service",
-      availableLanguage: "Russian",
+    telephone: `+${settings.phone.replace(/\D/g, "")}`,
+    email: settings.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: street || settings.address,
+      addressLocality: "Алматы",
+      addressCountry: "KZ",
     },
+    ...(settings.mapLatitude != null && settings.mapLongitude != null
+      ? { geo: { "@type": "GeoCoordinates", latitude: settings.mapLatitude, longitude: settings.mapLongitude } }
+      : {}),
+    openingHoursSpecification: parseWorkSchedule(settings.workSchedule),
+    areaServed: { "@type": "City", name: "Алматы" },
+    knowsLanguage: "ru",
   };
 }
 
@@ -113,9 +159,7 @@ export function serviceSchema(service: {
     name: service.title,
     description: service.description,
     url: `${getBaseUrl()}/services/${service.slug}`,
-    provider: {
-      "@type": "Organization",
-      name: "ITSupport24",
-    },
+    areaServed: { "@type": "City", name: "Алматы" },
+    provider: { "@id": `${getBaseUrl()}/#business` },
   };
 }

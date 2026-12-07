@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildMetadata(
     {
       ...seo,
-      title: `${service.title} | ITSupport24`,
-      description: service.shortDesc,
+      title: `${service.title} в Алматы | ITSupport24`,
+      description: `${service.shortDesc.trim().replace(/\.+$/, "")}. Работаем в Алматы: выезд специалиста, договор и гарантия. Оставьте заявку — ITSupport24.`,
     },
     `/services/${slug}`,
   );

@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { AppProviders } from "@/components/providers/app-providers";
 import { VisitTracker } from "@/components/analytics/visit-tracker";
 import { getActiveServices, getSiteSettings } from "@/lib/data";
-import { organizationSchema } from "@/lib/seo";
+import { localBusinessSchema } from "@/lib/seo";
 
 export default async function PublicLayout({
   children,
@@ -19,7 +19,7 @@ export default async function PublicLayout({
       <GoogleAnalytics gaId="G-BBDY5S9TV5" />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema(settings)) }}
       />
       <AppProviders>
         <VisitTracker />

@@ -17,13 +17,15 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "ITSupport24 — IT-аутсорсинг и обслуживание компьютеров",
+    default: "IT-аутсорсинг и обслуживание компьютеров в Алматы | ITSupport24",
     template: "%s | ITSupport24",
   },
   description:
-    "Профессиональный IT-аутсорсинг для бизнеса. Обслуживание компьютеров, серверов, сетей.",
+    "IT-аутсорсинг для бизнеса и компьютерная помощь для дома в Алматы: обслуживание ПК, серверов и сетей.",
   verification: {
     google: "EVvFzPX6Wh1tKSABtbzKdBuQfapENt8IkUpJ8owjJlk",
+    // код из Яндекс.Вебмастера; задаётся в .env на сервере (нужен на этапе сборки)
+    ...(process.env.YANDEX_VERIFICATION ? { yandex: process.env.YANDEX_VERIFICATION } : {}),
   },
 };
 

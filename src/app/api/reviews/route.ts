@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { notifyTelegram } from "@/lib/notify";
 import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 import { publicReviewFormSchema } from "@/lib/validations";
 
@@ -25,6 +26,12 @@ export async function POST(request: Request) {
         status: "PENDING",
       },
     });
+
+    notifyTelegram([
+      `⭐ Новый отзыв на модерации (${data.rating}/5)`,
+      `От: ${data.clientName}${data.company ? `, ${data.company}` : ""}`,
+      data.text,
+    ]);
 
     return NextResponse.json({ success: true, id: review.id }, { status: 201 });
   } catch (error) {

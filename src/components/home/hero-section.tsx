@@ -33,10 +33,10 @@ function HeroTitle({ title }: { title: string }) {
 
   return (
     <>
-      {before && <span className="block">{before}</span>}
+      {before && <span className="block">{before}</span>}{" "}
       <span className="block bg-gradient-to-r from-[#19d3f5] via-[#16b8f3] to-[#1a8cf0] bg-clip-text text-transparent">
         {match[0]}
-      </span>
+      </span>{" "}
       {after && <span className="block">{after}</span>}
     </>
   );

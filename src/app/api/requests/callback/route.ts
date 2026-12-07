@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { notifyTelegram } from "@/lib/notify";
 import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 import { callbackFormSchema } from "@/lib/validations";
 
@@ -25,6 +26,13 @@ export async function POST(request: Request) {
         status: "NEW",
       },
     });
+
+    notifyTelegram([
+      "📞 Новая заявка: обратный звонок",
+      `Имя: ${data.name}`,
+      `Телефон: ${data.phone}`,
+      data.comment && `Комментарий: ${data.comment}`,
+    ]);
 
     return NextResponse.json({ success: true });
   } catch (error) {

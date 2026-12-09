@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       .filter(Boolean)
       .join("\n");
 
-    await prisma.request.create({
+    const created = await prisma.request.create({
       data: {
         type: "BUYBACK",
         name: data.name,
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
       },
     });
 
-    notifyTelegram(["💻 Новая заявка: выкуп техники", `Имя: ${data.name}`, `Телефон: ${data.phone}`, message]);
+    notifyTelegram(["💻 Новая заявка: выкуп техники", `Имя: ${data.name}`, `Телефон: ${data.phone}`, message], created.id);
 
     return NextResponse.json({ success: true });
   } catch (error) {

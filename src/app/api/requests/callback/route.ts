@@ -17,7 +17,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true });
     }
 
-    await prisma.request.create({
+    const created = await prisma.request.create({
       data: {
         type: "CALLBACK",
         name: data.name,
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       `Имя: ${data.name}`,
       `Телефон: ${data.phone}`,
       data.comment && `Комментарий: ${data.comment}`,
-    ]);
+    ], created.id);
 
     return NextResponse.json({ success: true });
   } catch (error) {

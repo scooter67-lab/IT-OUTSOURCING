@@ -17,7 +17,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true });
     }
 
-    await prisma.request.create({
+    const created = await prisma.request.create({
       data: {
         type: "CONTACT",
         name: data.name,
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       `Телефон: ${data.phone}`,
       data.email && `Email: ${data.email}`,
       `Сообщение: ${data.message}`,
-    ]);
+    ], created.id);
 
     return NextResponse.json({ success: true });
   } catch (error) {

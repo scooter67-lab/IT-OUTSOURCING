@@ -17,6 +17,7 @@ interface Request {
   message: string | null;
   comment: string | null;
   status: "NEW" | "IN_PROGRESS" | "COMPLETED";
+  assignedTo: string | null;
   createdAt: string;
 }
 
@@ -112,6 +113,7 @@ export default function AdminRequestsPage() {
             </div>
             {req.phone && <p className="text-sm">Тел: {req.phone}</p>}
             {req.email && <p className="text-sm">Email: {req.email}</p>}
+            {req.assignedTo && <p className="text-sm">Взял в работу: {req.assignedTo}</p>}
             {(req.message || req.comment) && (
               <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{req.message || req.comment}</p>
             )}

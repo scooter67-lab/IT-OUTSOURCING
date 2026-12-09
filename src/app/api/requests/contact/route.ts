@@ -22,7 +22,6 @@ export async function POST(request: Request) {
         type: "CONTACT",
         name: data.name,
         phone: data.phone,
-        email: data.email || null,
         message: data.message,
         status: "NEW",
       },
@@ -32,7 +31,6 @@ export async function POST(request: Request) {
       "📩 Новая заявка: обратная связь",
       `Имя: ${data.name}`,
       `Телефон: ${data.phone}`,
-      data.email && `Email: ${data.email}`,
       `Сообщение: ${data.message}`,
     ], created.id);
 

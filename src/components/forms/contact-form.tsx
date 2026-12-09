@@ -81,11 +81,6 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
       <div>
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" type="email" {...register("email")} placeholder="email@company.ru" />
-        {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email.message}</p>}
-      </div>
-      <div>
         <Label htmlFor="message">Сообщение *</Label>
         <Textarea
           id="message"

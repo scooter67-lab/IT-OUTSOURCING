@@ -15,7 +15,6 @@ export const buybackFormSchema = z.object({
 export const contactFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа").max(100),
   phone: z.string().min(10, "Укажите корректный телефон").max(30),
-  email: z.string().email("Укажите корректный email").max(254).optional().or(z.literal("")),
   message: z.string().min(10, "Сообщение должно содержать минимум 10 символов").max(5000),
   honeypot: z.string().max(0).optional(),
 });

@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requestKeyboard, telegramApi } from "@/lib/notify";
@@ -16,7 +17,8 @@ interface CallbackQuery {
  */
 export async function POST(request: Request) {
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
-  if (!secret || request.headers.get("x-telegram-bot-api-secret-token") !== secret) {
+  const given = Buffer.from(request.headers.get("x-telegram-bot-api-secret-token") ?? "");
+  if (!secret || given.length !== Buffer.byteLength(secret) || !timingSafeEqual(given, Buffer.from(secret))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

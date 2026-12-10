@@ -1,9 +1,24 @@
 import { z } from "zod";
 import { BUYBACK_CONDITIONS, BUYBACK_DEVICE_TYPES } from "@/lib/constants";
 
+/** Приводит 8700…, 7700…, 700… к "+7 (700) 123-45-67"; иначе null. */
+export function normalizeKzPhone(input: string): string | null {
+  let d = input.replace(/\D/g, "");
+  if (d.length === 11 && d.startsWith("8")) d = "7" + d.slice(1);
+  else if (d.length === 10) d = "7" + d;
+  if (d.length !== 11 || !d.startsWith("7")) return null;
+  return `+7 (${d.slice(1, 4)}) ${d.slice(4, 7)}-${d.slice(7, 9)}-${d.slice(9)}`;
+}
+
+const phoneSchema = z
+  .string()
+  .max(30)
+  .refine((v) => normalizeKzPhone(v) !== null, "Укажите номер в формате +7 (700) 123-45-67")
+  .transform((v) => normalizeKzPhone(v)!);
+
 export const buybackFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа").max(100),
-  phone: z.string().min(10, "Укажите корректный телефон").max(30),
+  phone: phoneSchema,
   deviceType: z.enum(BUYBACK_DEVICE_TYPES, "Выберите тип техники"),
   model: z.string().min(2, "Укажите производителя и модель").max(200),
   condition: z.enum(BUYBACK_CONDITIONS, "Выберите состояние"),
@@ -14,14 +29,14 @@ export const buybackFormSchema = z.object({
 
 export const contactFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа").max(100),
-  phone: z.string().min(10, "Укажите корректный телефон").max(30),
+  phone: phoneSchema,
   message: z.string().min(10, "Сообщение должно содержать минимум 10 символов").max(5000),
   honeypot: z.string().max(0).optional(),
 });
 
 export const callbackFormSchema = z.object({
   name: z.string().min(2, "Имя должно содержать минимум 2 символа").max(100),
-  phone: z.string().min(10, "Укажите корректный телефон").max(30),
+  phone: phoneSchema,
   comment: z.string().max(1000).optional(),
   honeypot: z.string().max(0).optional(),
 });

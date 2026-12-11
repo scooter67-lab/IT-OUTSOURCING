@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { BUYBACK_CONDITIONS, BUYBACK_DEVICE_TYPES } from "@/lib/constants";
 
-/** Приводит 8700…, 7700…, 700… к "+7 (700) 123-45-67"; иначе null. */
+/** Приводит 8700…, 7700…, 700… к "+77001234567" (Telegram делает такой номер кликабельным); иначе null. */
 export function normalizeKzPhone(input: string): string | null {
   let d = input.replace(/\D/g, "");
   if (d.length === 11 && d.startsWith("8")) d = "7" + d.slice(1);
   else if (d.length === 10) d = "7" + d;
   if (d.length !== 11 || !d.startsWith("7")) return null;
-  return `+7 (${d.slice(1, 4)}) ${d.slice(4, 7)}-${d.slice(7, 9)}-${d.slice(9)}`;
+  return `+${d}`;
 }
 
 const phoneSchema = z

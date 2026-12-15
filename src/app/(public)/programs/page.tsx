@@ -7,7 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PROGRAM_CATEGORIES } from "@/lib/constants";
-import { getPrograms, getUsefulLinks } from "@/lib/data";
+import Link from "next/link";
+import { getServiceBySlug, getPrograms, getUsefulLinks } from "@/lib/data";
 import { buildMetadata, getSeoForPath } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import type { ProgramCategory } from "@prisma/client";
@@ -18,7 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProgramsPage() {
-  const [programs, usefulLinks] = await Promise.all([getPrograms(), getUsefulLinks()]);
+  const [programs, usefulLinks, remote] = await Promise.all([
+    getPrograms(), getUsefulLinks(), getServiceBySlug("udalennaya-tehnicheskaya-podderzhka"),
+  ]);
 
   const grouped = programs.reduce(
     (acc, program) => {
@@ -38,6 +41,11 @@ export default async function ProgramsPage() {
       />
 
       <div className="container mx-auto px-4 py-12 md:py-16">
+        <section className="mb-10 max-w-3xl space-y-3">
+          <h2 className="font-display text-2xl font-extrabold">Как выбрать программу</h2>
+          <p>Чтобы узнать модель процессора или объём памяти, подойдёт CPU-Z. Для проверки состояния накопителя используйте CrystalDiskInfo. Если нужна помощь специалиста, сначала согласуйте выбор программы и время подключения.</p>
+          {remote && <Link className="inline-block text-primary underline" href={`/services/${remote.slug}`}>Как проходит удалённая поддержка</Link>}
+        </section>
         {Object.entries(grouped).map(([category, items]) => (
           <section key={category} className="mb-14">
             <h2 className="mb-6 flex items-center gap-3 font-display text-2xl font-extrabold">

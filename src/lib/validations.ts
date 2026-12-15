@@ -59,7 +59,7 @@ export const publicReviewFormSchema = z.object({
 
 export const serviceSchema = z.object({
   title: z.string().min(3),
-  slug: z.string().min(3),
+  slug: z.string().min(3).max(160).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   shortDesc: z.string().min(10),
   description: z.string().min(20),
   benefits: z.array(z.string()).min(1),
@@ -110,15 +110,20 @@ export const reviewSchema = z.object({
   status: z.enum(["PENDING", "APPROVED", "REJECTED"]).default("PENDING"),
 });
 
+const optionalText = z.string().trim().nullish().transform((s) => s || null);
+const optionalUrl = optionalText.refine((value) =>
+  !value || (URL.canParse(value) && ["https:", "http:"].includes(new URL(value).protocol)),
+);
+
 export const seoSchema = z.object({
   path: z.string().min(1),
-  title: z.string().min(10),
-  description: z.string().min(30),
-  keywords: z.string().nullable().optional(),
-  ogTitle: z.string().nullable().optional(),
-  ogDescription: z.string().nullable().optional(),
-  ogImage: z.string().nullable().optional(),
-  canonicalUrl: z.string().nullable().optional(),
+  title: z.string().trim().min(10),
+  description: z.string().trim().min(30),
+  keywords: optionalText,
+  ogTitle: optionalText,
+  ogDescription: optionalText,
+  ogImage: optionalUrl,
+  canonicalUrl: optionalUrl,
   noIndex: z.boolean().default(false),
 });
 

@@ -13,7 +13,7 @@ interface CrudTableProps<T extends { id: string }> {
   data: T[];
   columns: Column<T>[];
   onEdit: (item: T) => void;
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
 }
 
 export function CrudTable<T extends { id: string }>({
@@ -50,7 +50,7 @@ export function CrudTable<T extends { id: string }>({
                   <Button variant="ghost" size="icon" onClick={() => onEdit(item)}>
                     <Pencil className="h-4 w-4" />
                   </Button>
-                  <Button
+                  {onDelete && <Button
                     variant="ghost"
                     size="icon"
                     onClick={() => {
@@ -58,7 +58,7 @@ export function CrudTable<T extends { id: string }>({
                     }}
                   >
                     <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                  </Button>}
                 </div>
               </td>
             </tr>

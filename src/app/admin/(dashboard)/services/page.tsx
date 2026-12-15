@@ -150,6 +150,9 @@ export default function AdminServicesPage() {
           <div className="space-y-4">
             <div><Label>Название</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
             <div><Label>Slug (URL)</Label><Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="auto из названия" /></div>
+            <p className="text-sm text-muted-foreground">
+              Используйте строчные латинские буквы, цифры и дефисы. При смене адреса старые ссылки сохранятся и будут вести на новый адрес.
+            </p>
             <div><Label>Краткое описание</Label><Input value={form.shortDesc} onChange={(e) => setForm({ ...form, shortDesc: e.target.value })} /></div>
             <div><Label>Описание</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={4} /></div>
             <div><Label>Преимущества (по одному на строку)</Label><Textarea value={benefitsText} onChange={(e) => setBenefitsText(e.target.value)} rows={4} /></div>

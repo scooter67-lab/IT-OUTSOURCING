@@ -22,12 +22,7 @@ import { getSiteSettings } from "@/lib/data";
 import { buildMetadata, getSeoForPath } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = await getSeoForPath("/buyback", {
-    title: "Выкуп б/у компьютерной техники в Алматы",
-    description:
-      "Оценим и выкупим б/у ноутбуки, компьютеры, мониторы, серверы и оргтехнику. Бесплатная оценка, оплата в день сделки, вывоз по Алматы.",
-    keywords: "выкуп ноутбуков, выкуп компьютеров, скупка б/у техники, выкуп серверов, Алматы",
-  });
+  const seo = await getSeoForPath("/buyback");
   return buildMetadata(seo, "/buyback");
 }
 
@@ -107,6 +102,12 @@ export default async function BuybackPage() {
             ))}
           </ol>
         </FadeIn>
+
+        <section className="mt-12 max-w-3xl space-y-3">
+          <h2 className="font-display text-2xl font-extrabold">Что подготовить перед передачей техники</h2>
+          <p>Укажите модель, комплектацию и состояние устройства. Для партии из офиса приложите перечень моделей и количество единиц. На фото покажите корпус, экран и заметные дефекты. Не включайте в кадр документы и личные данные.</p>
+          <p>Заранее сохраните нужные файлы, выйдите из своих аккаунтов и уточните порядок удаления данных с накопителей до передачи устройства.</p>
+        </section>
 
         <div id="buyback-form" className="mt-14 grid scroll-mt-24 gap-10 lg:grid-cols-[1fr_1.4fr]">
           <FadeIn>

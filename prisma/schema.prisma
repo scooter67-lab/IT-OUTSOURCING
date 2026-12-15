@@ -24,6 +24,7 @@ enum UserRole {
 model Service {
   id          String   @id @default(cuid())
   slug        String   @unique
+  previousSlugs String[] @default([])
   title       String
   shortDesc   String
   description String   @db.Text

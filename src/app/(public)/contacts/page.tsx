@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, MessageCircle, Phone, Clock, Send } from "lucide-react";
+import { companyProfiles } from "@/lib/profiles";
 import { PageHeader } from "@/components/layout/page-header";
 import { FadeIn } from "@/components/motion/fade-in";
 import { ContactForm } from "@/components/forms/contact-form";
@@ -18,6 +19,7 @@ export default async function ContactsPage() {
     getPageContent("CONTACTS"),
   ]);
 
+  const profiles = companyProfiles(settings.socialLinks);
   const mapUrl =
     settings.mapEmbedUrl ??
     `https://yandex.ru/map-widget/v1/?ll=${settings.mapLongitude}%2C${settings.mapLatitude}&z=15&pt=${settings.mapLongitude}%2C${settings.mapLatitude}%2Cpm2rdm`;
@@ -31,7 +33,7 @@ export default async function ContactsPage() {
     <>
       <PageHeader
         breadcrumbs={[{ label: "Контакты" }]}
-        title="Контакты"
+        title="Контакты ITSupport24 в Алматы"
         description={
           <>
             <p>Свяжитесь с нами любым удобным способом</p>
@@ -78,6 +80,15 @@ export default async function ContactsPage() {
             </div>
           </Card>
 
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-semibold">Выезд по Алматы и посещение офиса</h2>
+            <p>Укажите район и удобное время выезда. Перед поездкой в офис свяжитесь с нами, чтобы согласовать встречу. Время ответа специалиста зависит от графика поддержки по вашему договору.</p>
+            {profiles.length > 0 && (
+              <div className="flex flex-wrap gap-4">
+                {profiles.map(({ label, url }) => <a key={label} className="text-primary underline" href={url}>{label}</a>)}
+              </div>
+            )}
+          </section>
           <div className="overflow-hidden rounded-2xl border border-border">
             <iframe
               src={mapUrl}

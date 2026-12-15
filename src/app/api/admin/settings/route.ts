@@ -5,6 +5,11 @@ import { requireAdminApi } from "@/lib/api-auth";
 import { z } from "zod";
 
 const settingsSchema = z.object({
+  socialLinks: z.object({
+    googleMaps: z.url({ protocol: /^https$/ }).or(z.literal("")).optional(),
+    yandexMaps: z.url({ protocol: /^https$/ }).or(z.literal("")).optional(),
+    twoGis: z.url({ protocol: /^https$/ }).or(z.literal("")).optional(),
+  }).nullish(),
   companyName: z.string().min(1),
   phone: z.string().min(1),
   email: z.string().email(),
@@ -31,7 +36,16 @@ export async function PUT(request: Request) {
 
   try {
     const body = await request.json();
-    const data = settingsSchema.parse(body);
+    const { socialLinks, ...fields } = settingsSchema.parse(body);
+    const existing = await prisma.siteSettings.findUnique({ where: { id: "default" } });
+    const current = existing?.socialLinks;
+    const data = {
+      ...fields,
+      ...(socialLinks && { socialLinks: {
+        ...(current && typeof current === "object" && !Array.isArray(current) ? current : {}),
+        ...socialLinks,
+      } }),
+    };
     const settings = await prisma.siteSettings.upsert({
       where: { id: "default" },
       create: { id: "default", ...data },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { matchesSlug } from "@/lib/service-guide";
 import { HeroSection } from "@/components/home/hero-section";
 import { AdvantagesSection } from "@/components/home/advantages-section";
 import { ServicesSection } from "@/components/home/services-section";
@@ -32,7 +33,9 @@ export default async function HomePage() {
   return (
     <>
       <HeroSection
-        title={content?.heroTitle}
+        office={services.find((s) => matchesSlug(s, "it-autsorsing"))?.slug}
+        home={services.find((s) => matchesSlug(s, "obsluzhivanie-kompyuterov"))?.slug}
+        title={content?.heroTitle === "Надёжная IT-поддержка для бизнеса и дома" ? undefined : content?.heroTitle}
         subtitle={content?.heroSubtitle}
       />
       <AdvantagesSection />

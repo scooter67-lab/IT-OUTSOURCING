@@ -1,3 +1,7 @@
+import { companyProfiles } from "@/lib/profiles";
+import { cache } from "react";
+import { getActiveServices } from "@/lib/data";
+import { serviceDefaults } from "@/lib/service-guide";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getBaseUrl } from "@/lib/utils";
@@ -21,32 +25,61 @@ const defaults: SeoData = {
   keywords: "IT-аутсорсинг Алматы, обслуживание компьютеров Алматы, IT поддержка Алматы",
 };
 
-export async function getSeoForPath(path: string, fallback?: Partial<SeoData>): Promise<SeoData> {
-  const base = { ...defaults, ...fallback, canonicalUrl: `${getBaseUrl()}${path}` };
-  try {
-    const seo = await prisma.seoMeta.findUnique({ where: { path } });
-    if (!seo) return base;
+const pages: Record<string, SeoData> = {
+  "/": defaults,
+  "/about": { title: "О компании ITSupport24 в Алматы", description: "Как устроена работа ITSupport24 в Алматы. Поддержка бизнеса и частных клиентов, сопровождение инфраструктуры и организация выездов." },
+  "/services": { title: "IT-услуги в Алматы для бизнеса и дома", description: "Подберите IT-услугу в Алматы. Обслуживание офисов, серверов и сетей, помощь с компьютером, настройка Wi-Fi и видеонаблюдения." },
+  "/buyback": { title: "Выкуп б/у компьютерной техники в Алматы", description: "Оценим и выкупим б/у ноутбуки, компьютеры, мониторы, серверы и оргтехнику. Бесплатная оценка, оплата в день сделки, вывоз по Алматы.", keywords: "выкуп ноутбуков, выкуп компьютеров, скупка б/у техники, выкуп серверов, Алматы" },
+  "/programs": { title: "Программы для диагностики и удалённой помощи", description: "Выберите утилиты для проверки компьютера, диагностики сети и удалённой помощи. Инструкции по выбору и ссылки на загрузку." },
+  "/reviews": { title: "Отзывы клиентов об ITSupport24 — IT-поддержка в Алматы", description: "Отзывы компаний и частных клиентов о работе ITSupport24: IT-аутсорсинг, обслуживание компьютеров и серверов в Алматы. Оставьте свой отзыв о нашей работе." },
+  "/contacts": { title: "Контакты ITSupport24 в Алматы", description: "Как связаться с ITSupport24 в Алматы. Телефон, мессенджеры, адрес, карта, часы работы и форма для обращения к специалисту." },
+  "/privacy": { title: "Политика конфиденциальности", description: "Условия сбора и обработки персональных данных пользователей сайта ITSupport24." },
+  "/terms": { title: "Пользовательское соглашение", description: "Правила использования сайта ITSupport24 и условия обращения за услугами." },
+};
 
-    return {
-      title: seo.title,
-      description: seo.description,
-      keywords: seo.keywords,
-      ogTitle: seo.ogTitle,
-      ogDescription: seo.ogDescription,
-      ogImage: seo.ogImage,
-      canonicalUrl: seo.canonicalUrl ?? `${getBaseUrl()}${path}`,
-      noIndex: seo.noIndex,
-      schemaJson: seo.schemaJson,
-    };
-  } catch {
-    return base;
+export const seoPages = cache(async () => {
+  const [services, records] = await Promise.all([getActiveServices(), prisma.seoMeta.findMany()]);
+  const entries: { path: string; serviceId: string | null; fallback: SeoData; modified?: Date }[] =
+    Object.entries(pages).map(([path, fallback]) => ({ path, fallback, serviceId: null }));
+  for (const service of services) {
+    entries.push({
+      path: `/services/${service.slug}`,
+      serviceId: service.id,
+      fallback: serviceDefaults(service),
+      modified: service.updatedAt,
+    });
   }
+  return entries.map(({ path, serviceId, fallback, modified }) => {
+    const saved = (serviceId ? records.find((r) => r.serviceId === serviceId) : null)
+      ?? records.find((r) => !r.serviceId && r.path === path);
+    const seo: SeoData = saved ?? fallback;
+    const canonical = seo.canonicalUrl?.trim();
+    const canonicalUrl = canonical && URL.canParse(canonical, getBaseUrl())
+      ? new URL(canonical, getBaseUrl())
+      : null;
+    return {
+      ...seo, path, serviceId, id: saved?.id ?? path,
+      modified: saved && (!modified || saved.updatedAt > modified) ? saved.updatedAt : modified,
+      canonicalUrl: canonicalUrl && ["http:", "https:"].includes(canonicalUrl.protocol) ? canonicalUrl.href : null,
+      noIndex: seo.noIndex ?? false,
+    };
+  });
+});
+
+export async function getSeoForPath(path: string): Promise<SeoData> {
+  const page = (await seoPages()).find((entry) => entry.path === path);
+  if (!page) throw new Error(`Unknown SEO path: ${path}`);
+  return page;
+}
+
+export function jsonLd(value: unknown) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
 }
 
 export function buildMetadata(seo: SeoData, path = "/"): Metadata {
   const baseUrl = getBaseUrl();
   const canonical = seo.canonicalUrl ?? `${baseUrl}${path}`;
-  const ogImage = seo.ogImage ?? `${baseUrl}/og-default.png`;
+  const ogImage = seo.ogImage?.trim() || `${baseUrl}/og-default.png`;
 
   return {
     // бренд уже в заголовке — не добавляем «| ITSupport24» из шаблона ещё раз
@@ -56,8 +89,8 @@ export function buildMetadata(seo: SeoData, path = "/"): Metadata {
     alternates: { canonical },
     robots: seo.noIndex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {
-      title: seo.ogTitle ?? seo.title,
-      description: seo.ogDescription ?? seo.description,
+      title: seo.ogTitle?.trim() || seo.title,
+      description: seo.ogDescription?.trim() || seo.description,
       url: canonical,
       siteName: process.env.NEXT_PUBLIC_SITE_NAME ?? "ITSupport24",
       locale: "ru_RU",
@@ -66,8 +99,8 @@ export function buildMetadata(seo: SeoData, path = "/"): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: seo.ogTitle ?? seo.title,
-      description: seo.ogDescription ?? seo.description,
+      title: seo.ogTitle?.trim() || seo.title,
+      description: seo.ogDescription?.trim() || seo.description,
       images: [ogImage],
     },
   };
@@ -75,6 +108,7 @@ export function buildMetadata(seo: SeoData, path = "/"): Metadata {
 
 interface BusinessSettings {
   companyName: string;
+  socialLinks?: unknown;
   phone: string;
   email: string;
   address: string;
@@ -107,6 +141,7 @@ function parseWorkSchedule(schedule: string) {
 
 export function localBusinessSchema(settings: BusinessSettings) {
   const baseUrl = getBaseUrl();
+  const profiles = companyProfiles(settings.socialLinks);
   const street = settings.address.replace(/^\s*г\.?\s*Алматы,?\s*/i, "").trim();
 
   return {
@@ -114,6 +149,7 @@ export function localBusinessSchema(settings: BusinessSettings) {
     "@type": "LocalBusiness",
     "@id": `${baseUrl}/#business`,
     name: settings.companyName,
+    ...(profiles.length ? { sameAs: profiles.map((p) => p.url) } : {}),
     url: baseUrl,
     logo: `${baseUrl}/logo.png`,
     image: `${baseUrl}/og-default.png`,
@@ -135,7 +171,7 @@ export function localBusinessSchema(settings: BusinessSettings) {
   };
 }
 
-export function breadcrumbSchema(items: { name: string; url: string }[]) {
+export function breadcrumbSchema(items: { name: string; url?: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

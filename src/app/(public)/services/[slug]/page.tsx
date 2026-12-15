@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { guideFor, matchesSlug } from "@/lib/service-guide";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
@@ -8,56 +9,32 @@ import { ServiceIcon } from "@/components/shared/service-icon";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Card } from "@/components/ui/card";
 import { getServiceBySlug, getActiveServices } from "@/lib/data";
-import { buildMetadata, getSeoForPath, serviceSchema } from "@/lib/seo";
+import { buildMetadata, getSeoForPath, jsonLd, serviceSchema } from "@/lib/seo";
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  try {
-    const services = await getActiveServices();
-    return services.map((s) => ({ slug: s.slug }));
-  } catch {
-    return [];
-  }
+  const services = await getActiveServices();
+  return services.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
-  if (!service) return {};
-
-  if (service.seo) {
-    return buildMetadata(
-      {
-        title: service.seo.title,
-        description: service.seo.description,
-        keywords: service.seo.keywords,
-        ogTitle: service.seo.ogTitle,
-        ogDescription: service.seo.ogDescription,
-        ogImage: service.seo.ogImage,
-        canonicalUrl: service.seo.canonicalUrl,
-        noIndex: service.seo.noIndex,
-      },
-      `/services/${slug}`,
-    );
-  }
-
-  const seo = await getSeoForPath(`/services/${slug}`);
-  return buildMetadata(
-    {
-      ...seo,
-      title: `${service.title} в Алматы | ITSupport24`,
-      description: `${service.shortDesc.trim().replace(/\.+$/, "")}. Работаем в Алматы: выезд специалиста, договор и гарантия. Оставьте заявку — ITSupport24.`,
-    },
-    `/services/${slug}`,
-  );
+  if (!service || service.slug !== slug) return {};
+  const path = `/services/${slug}`;
+  return buildMetadata(await getSeoForPath(path), path);
 }
 
 export default async function ServiceDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) notFound();
+  if (service.slug !== slug) permanentRedirect(`/services/${service.slug}`);
+  const guide = guideFor(service);
+  const active = await getActiveServices();
+  const related = active.filter((item) => item.id !== service.id && guide?.related.some((key) => matchesSlug(item, key)));
   const showPrice = !service.hidePrice && !!service.price;
 
   return (
@@ -65,7 +42,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(serviceSchema(service)),
+          __html: jsonLd(serviceSchema(service)),
         }}
       />
 
@@ -79,7 +56,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <span className="icon-tile h-16 w-16 md:h-20 md:w-20">
               <ServiceIcon name={service.icon} className="h-8 w-8 md:h-10 md:w-10" />
             </span>
-            {service.title}
+            {guide?.h1 ?? service.title}
           </span>
         }
         description={service.shortDesc}
@@ -95,6 +72,22 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <FadeIn>
               <p className="whitespace-pre-line text-lg leading-relaxed text-foreground/85">{service.description}</p>
 
+              {guide && (
+                <section className="mt-10 space-y-4">
+                  <h2 className="font-display text-2xl font-extrabold">{guide.heading}</h2>
+                  <p className="leading-relaxed">{guide.intro}</p>
+                  <div className="rounded-2xl border border-primary/25 bg-primary/5 p-6">
+                    <p className="mb-2 text-sm font-semibold text-primary">Пример задачи</p>
+                    <h3 className="mb-2 text-xl font-semibold">{guide.exampleTitle}</h3>
+                    <p className="leading-relaxed">{guide.example}</p>
+                  </div>
+                  <h2 className="pt-6 font-display text-2xl font-extrabold">Порядок работы</h2>
+                  <ol className="list-decimal space-y-3 pl-6 leading-relaxed marker:font-semibold marker:text-primary">
+                    {guide.steps.map((step) => <li className="pl-2" key={step}>{step}</li>)}
+                  </ol>
+                </section>
+              )}
+
               <h2 className="mb-6 mt-12 font-display text-2xl font-extrabold md:text-3xl">Преимущества</h2>
               <ul className="grid gap-4 sm:grid-cols-2">
                 {service.benefits.map((benefit) => (
@@ -107,6 +100,32 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   </li>
                 ))}
               </ul>
+              {guide && (
+                <section className="mt-12">
+                  <h2 className="mb-4 font-display text-2xl font-extrabold">Частые вопросы</h2>
+                  {guide.faq.map(({ question, answer }) => (
+                    <details key={question} className="border-b border-border py-4">
+                      <summary className="cursor-pointer font-semibold">{question}</summary>
+                      <p className="mt-3 leading-relaxed">{answer}</p>
+                    </details>
+                  ))}
+                  {matchesSlug(service, "udalennaya-tehnicheskaya-podderzhka") && (
+                    <Link href="/programs" className="mt-5 inline-block text-primary underline">Программы для удалённой помощи</Link>
+                  )}
+                </section>
+              )}
+              {related.length > 0 && (
+                <section className="mt-12">
+                  <h2 className="mb-5 font-display text-2xl font-extrabold">Связанные услуги</h2>
+                  <div className="flex flex-wrap gap-3">
+                    {related.map((item) => (
+                      <Link key={item.id} href={`/services/${item.slug}`} className="rounded-2xl border border-primary/30 px-4 py-3 text-primary hover:bg-primary/10">
+                        {item.title}
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              )}
             </FadeIn>
           </div>
 

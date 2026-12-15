@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,6 +19,7 @@ interface SeoMeta {
   keywords: string | null;
   ogTitle: string | null;
   ogDescription: string | null;
+  ogImage?: string | null;
   canonicalUrl: string | null;
   noIndex: boolean;
 }
@@ -33,8 +34,6 @@ const empty: Omit<SeoMeta, "id"> = {
   canonicalUrl: "",
   noIndex: false,
 };
-
-const DEFAULT_PATHS = ["/", "/about", "/services", "/programs", "/reviews", "/contacts", "/privacy", "/terms"];
 
 export default function AdminSeoPage() {
   const [seoList, setSeoList] = useState<SeoMeta[]>([]);
@@ -84,13 +83,9 @@ export default function AdminSeoPage() {
       <FlashMessage message={error} variant="error" />
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">SEO</h1>
-        <Button onClick={() => { setForm(empty); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> Добавить / Редактировать
-        </Button>
       </div>
-
       <p className="mb-4 text-sm text-muted-foreground">
-        Страницы: {DEFAULT_PATHS.join(", ")}
+        Выберите страницу для редактирования. Показаны действующие настройки, включая автоматически созданные.
       </p>
 
       <CrudTable
@@ -98,9 +93,9 @@ export default function AdminSeoPage() {
         columns={[
           { key: "path", label: "URL" },
           { key: "title", label: "Title" },
+          { key: "noIndex", label: "Индексация", render: (s) => s.noIndex ? "Закрыта" : "Разрешена" },
         ]}
-        onEdit={(s) => { setForm(s); setOpen(true); }}
-        onDelete={() => {}}
+        onEdit={(s) => { setError(null); setForm(s); setOpen(true); }}
       />
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -109,20 +104,21 @@ export default function AdminSeoPage() {
           <div className="space-y-3">
             <div>
               <Label>Путь (URL)</Label>
-              <select className="flex h-10 w-full rounded-lg border border-input bg-card px-3 text-sm" value={form.path} onChange={(e) => setForm({ ...form, path: e.target.value })}>
-                {DEFAULT_PATHS.map((p) => <option key={p} value={p}>{p}</option>)}
-              </select>
+              <p className="break-all text-sm">{form.path}</p>
             </div>
             <div><Label>Meta Title</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
             <div><Label>Meta Description</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
             <div><Label>Keywords</Label><Input value={form.keywords ?? ""} onChange={(e) => setForm({ ...form, keywords: e.target.value })} /></div>
             <div><Label>OG Title</Label><Input value={form.ogTitle ?? ""} onChange={(e) => setForm({ ...form, ogTitle: e.target.value })} /></div>
             <div><Label>OG Description</Label><Textarea value={form.ogDescription ?? ""} onChange={(e) => setForm({ ...form, ogDescription: e.target.value })} /></div>
+            <div><Label>OG Image</Label><Input type="url" placeholder="https://…" value={form.ogImage ?? ""} onChange={(e) => setForm({ ...form, ogImage: e.target.value })} /></div>
             <div><Label>Canonical URL</Label><Input value={form.canonicalUrl ?? ""} onChange={(e) => setForm({ ...form, canonicalUrl: e.target.value })} /></div>
             <div className="flex items-center gap-2">
               <input type="checkbox" checked={form.noIndex} onChange={(e) => setForm({ ...form, noIndex: e.target.checked })} id="noindex" />
               <Label htmlFor="noindex">No Index</Label>
             </div>
+            <p className="text-sm text-muted-foreground">Минимум 10 символов в заголовке и 30 в описании. Оставьте Canonical URL пустым для текущего адреса. Страницы с No Index или другим каноническим адресом исключаются из карты сайта.</p>
+            {error && <p role="alert" className="text-destructive">{error}</p>}
             <Button onClick={() => void save()} className="w-full">Сохранить</Button>
           </div>
         </DialogContent>

@@ -1,9 +1,9 @@
+import { cache } from "react";
 import { createHash } from "crypto";
 import { prisma } from "@/lib/prisma";
 import {
   DEFAULT_ABOUT_CONTENT,
   DEFAULT_PROGRAMS,
-  DEFAULT_SERVICES,
   DEFAULT_USEFUL_LINKS,
 } from "@/lib/default-data";
 
@@ -46,32 +46,18 @@ export async function getSiteSettings() {
   }
 }
 
-export async function getActiveServices() {
-  try {
-    const services = await prisma.service.findMany({
-      where: { isActive: true },
-      orderBy: { order: "asc" },
-    });
-    return services.length > 0 ? services : [...DEFAULT_SERVICES];
-  } catch {
-    return [...DEFAULT_SERVICES];
-  }
-}
+export const getActiveServices = cache(() =>
+  prisma.service.findMany({
+    where: { isActive: true },
+    orderBy: { order: "asc" },
+  }),
+);
 
-export async function getServiceBySlug(slug: string) {
-  try {
-    const service = await prisma.service.findUnique({
-      where: { slug, isActive: true },
-      include: { seo: true },
-    });
-    if (service) return service;
-  } catch {
-    // fallback below
-  }
-
-  const fallback = DEFAULT_SERVICES.find((s) => s.slug === slug);
-  return fallback ? { ...fallback, seo: null } : null;
-}
+export const getServiceBySlug = cache(async (slug: string) => {
+  const services = await getActiveServices();
+  return services.find((service) => service.slug === slug)
+    ?? services.find((service) => service.previousSlugs.includes(slug));
+});
 
 export async function getApprovedReviews(limit?: number) {
   try {

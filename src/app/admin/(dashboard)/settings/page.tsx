@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { profileLabels } from "@/lib/profiles";
 import { FlashMessage } from "@/components/admin/flash-message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { fetchJson } from "@/lib/fetch-client";
 
 interface Settings {
+  socialLinks?: Record<string, string> | null;
   companyName: string;
   phone: string;
   email: string;
@@ -41,7 +43,7 @@ export default function AdminSettingsPage() {
 
   useEffect(() => {
     fetchJson<Settings>("/api/admin/settings")
-      .then(setForm)
+      .then((settings) => { if (settings) setForm(settings); })
       .catch(() => {
         setMessageVariant("error");
         setMessage("Не удалось загрузить настройки");
@@ -84,6 +86,14 @@ export default function AdminSettingsPage() {
           <div className="sm:col-span-2"><Label>URL карты (iframe embed)</Label><Input value={form.mapEmbedUrl ?? ""} onChange={(e) => setForm({ ...form, mapEmbedUrl: e.target.value })} /></div>
           <div><Label>Широта</Label><Input type="number" step="any" value={form.mapLatitude ?? ""} onChange={(e) => setForm({ ...form, mapLatitude: +e.target.value })} /></div>
           <div><Label>Долгота</Label><Input type="number" step="any" value={form.mapLongitude ?? ""} onChange={(e) => setForm({ ...form, mapLongitude: +e.target.value })} /></div>
+          <h2 className="sm:col-span-2 font-semibold">Подтверждённые карточки компании</h2>
+          {Object.entries(profileLabels).map(([key, label]) => (
+            <div key={key}>
+              <Label htmlFor={key}>{label}</Label>
+              <Input id={key} type="url" placeholder="https://…" value={form.socialLinks?.[key] ?? ""}
+                onChange={(e) => setForm({ ...form, socialLinks: { ...form.socialLinks, [key]: e.target.value } })} />
+            </div>
+          ))}
           <div className="sm:col-span-2">
             <Button onClick={() => void save()} disabled={saving}>{saving ? "Сохранение..." : "Сохранить"}</Button>
           </div>

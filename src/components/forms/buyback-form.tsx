@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
-import { sendGAEvent } from "@next/third-parties/google";
+import { trackContact } from "@/lib/analytics";
 import { buybackFormSchema } from "@/lib/validations";
 import { BUYBACK_CONDITIONS, BUYBACK_DEVICE_TYPES } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
@@ -41,7 +41,7 @@ export function BuybackForm() {
     });
 
     if (res.ok) {
-      sendGAEvent("event", "generate_lead", { form: "buyback" });
+      trackContact("generate_lead", { form: "buyback" });
       setSuccess(true);
       reset();
       return;

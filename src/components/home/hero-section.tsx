@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowRight, Clock, Handshake, Phone, Rocket, ShieldCheck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCallbackModal } from "@/components/forms/callback-provider";
@@ -10,9 +10,11 @@ import { HeroBackground } from "@/components/home/hero-background";
 interface HeroSectionProps {
   title?: string;
   subtitle?: string;
+  office?: string;
+  home?: string;
 }
 
-const DEFAULT_TITLE = "Надёжная IT-поддержка для бизнеса и дома";
+const DEFAULT_TITLE = "IT-поддержка для бизнеса и дома в Алматы";
 const DEFAULT_SUBTITLE =
   "Обслуживаем компьютеры, серверы и сети компаний, а также помогаем частным клиентам с ноутбуками, домашним Wi-Fi и видеонаблюдением. Удалённо или с выездом — быстро, аккуратно и с гарантией.";
 
@@ -42,7 +44,7 @@ function HeroTitle({ title }: { title: string }) {
   );
 }
 
-export function HeroSection({ title, subtitle }: HeroSectionProps) {
+export function HeroSection({ title, subtitle, office, home }: HeroSectionProps) {
   const { openCallback } = useCallbackModal();
 
   const heroTitle = title?.trim() ? title : DEFAULT_TITLE;
@@ -53,12 +55,7 @@ export function HeroSection({ title, subtitle }: HeroSectionProps) {
       <HeroBackground />
 
       <div className="container relative mx-auto grid grid-cols-1 items-center gap-10 px-4 pb-16 pt-12 md:pb-20 md:pt-16 lg:min-h-[calc(100vh-5.5rem)] lg:grid-cols-[1.3fr_1fr] lg:py-14">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="relative z-10 min-w-0"
-        >
+        <div className="relative z-10 min-w-0">
           <span className="mb-7 inline-flex max-w-full items-center gap-3 rounded-full border border-sky-400/30 bg-[#06142e]/70 px-5 py-2.5 text-sm text-white/90 shadow-[0_0_24px_rgba(14,165,233,0.12)] backdrop-blur-sm md:text-base">
             <ShieldCheck className="h-5 w-5 text-cyan-400" />
             ITSupport24 — IT-помощь для бизнеса и частных клиентов
@@ -87,6 +84,13 @@ export function HeroSection({ title, subtitle }: HeroSectionProps) {
             </Button>
           </div>
 
+          {(office || home) && (
+            <nav aria-label="Выбрать помощь" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-cyan-300">
+              {office && <Link className="hover:underline" href={`/services/${office}`}>Обслуживание офиса →</Link>}
+              {home && <Link className="hover:underline" href={`/services/${home}`}>Помощь с компьютером дома →</Link>}
+            </nav>
+          )}
+
           <ul className="mt-12 grid max-w-2xl grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-0">
             {FEATURES.map(({ icon: Icon, title: featureTitle, text }, i) => (
               <li
@@ -101,14 +105,9 @@ export function HeroSection({ title, subtitle }: HeroSectionProps) {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
-          className="relative mx-auto w-full max-w-md sm:max-w-lg lg:max-w-none"
-        >
+        <div className="relative mx-auto w-full max-w-md sm:max-w-lg lg:max-w-none">
           <div className="hero-float">
             <Image
               src="/images/hero-infrastructure.webp"
@@ -120,7 +119,7 @@ export function HeroSection({ title, subtitle }: HeroSectionProps) {
               className="hero-illustration-mask h-auto w-full"
             />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

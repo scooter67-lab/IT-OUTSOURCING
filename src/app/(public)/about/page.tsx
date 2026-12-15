@@ -95,6 +95,7 @@ export default async function AboutPage() {
             <div>
               <h2 className="mb-3 font-display text-2xl font-extrabold md:text-3xl">Почему нам доверяют</h2>
               <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{content.trust}</p>
+              <p className="mt-4 max-w-3xl leading-relaxed">Перед началом обслуживания обсудите с инженером, какие системы критичны для работы офиса. Уточните, кто принимает заявки, как согласуются выезды по Алматы и в какие часы специалист реагирует на оповещения мониторинга.</p>
             </div>
           </div>
         </FadeIn>
